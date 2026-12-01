@@ -1,0 +1,55 @@
+---
+import LocalPage from '@/components/LocalPage.astro';
+import Section from '@/components/Section.astro';
+import DishGrid from '@/components/DishGrid.astro';
+import { pick } from '@/data/dishes';
+import { faqById } from '@/data/faqs';
+const faqs = [
+  { q: 'Is there a good Indian restaurant near Smyrna, TN?', a: 'Clayoven – Cuisine of India is about 15 miles from Smyrna — roughly 20–25 minutes by car via I-24 East — at 710 Memorial Blvd Suite 220, Murfreesboro. It serves biryani, tandoori, curries, Indo-Chinese and vegetarian dishes.' },
+  { q: 'Does Clayoven deliver to Smyrna?', a: 'Delivery coverage depends on your address. Enter it at checkout on clay-oven.com/menu to check, or order ahead for pickup on your way through Murfreesboro.' },
+  { q: 'Can Clayoven cater an event in Smyrna?', a: 'Yes. Clayoven caters across Rutherford County, including Smyrna, with pickup or delivery. Send a <a href="/indian-catering-murfreesboro/#catering-form">catering request</a>.' },
+  ...faqById('hours', 'biryani-types'),
+];
+---
+<LocalPage
+  path="/indian-restaurant-smyrna-tn/"
+  title="Indian Restaurant Near Smyrna, TN | Clayoven Murfreesboro"
+  description="Indian food near Smyrna, TN: Clayoven is about 20–25 minutes away via I-24. Biryani, tandoori, curries and catering. Order ahead for pickup."
+  crumb="Near Smyrna, TN"
+  h1="Indian Restaurant Near Smyrna, TN"
+  eyebrow="Smyrna · Rutherford County"
+  answer="For Indian food near Smyrna, TN, Clayoven – Cuisine of India is about 15 miles away — roughly 20–25 minutes via I-24 East — at 710 Memorial Blvd Suite 220, Murfreesboro. Order Hyderabadi biryani, tandoori and curries ahead for pickup, or book Indian catering for your Smyrna office or party."
+  slug="smyrna"
+  image="hyderabadi-biryani"
+  area="Smyrna"
+  distance={[
+    { from: 'Downtown Smyrna (Town Square)', miles: 'About 15 miles', minutes: '20–25 minutes', route: 'I-24 East toward Murfreesboro' },
+    { from: 'Sam Ridley Pkwy & I-24', miles: 'About 14 miles', minutes: '20 minutes', route: 'I-24 East toward Murfreesboro' },
+  ]}
+  faqs={faqs}
+  related={[
+    { href: '/indian-catering-murfreesboro/', title: 'Catering for Smyrna', text: 'Office lunches, weddings and parties.' },
+    { href: '/biryani-murfreesboro/', title: 'Biryani', text: 'Hyderabadi and Vijayawada.' },
+    { href: '/indian-restaurant-la-vergne-tn/', title: 'From La Vergne', text: 'Directions from La Vergne.' },
+    { href: '/indian-food-delivery-murfreesboro/', title: 'Delivery & takeout', text: 'Ordering options explained.' },
+  ]}
+>
+  <Fragment slot="directions">
+    <p>From Smyrna, take I-24 East toward Murfreesboro and follow your map app into central Murfreesboro. Clayoven is on Memorial Blvd, just north of the historic Public Square — set your GPS to <strong>710 Memorial Blvd, Suite 220</strong>.</p>
+  </Fragment>
+
+  <Section id="plan" tone="tint" eyebrow="Make the trip count" title="What’s the best way to order from Smyrna?">
+    <div class="prose-co">
+      <ul>
+        <li><strong>Order ahead for pickup.</strong> Place your order online before you leave Smyrna so it’s ready when you arrive.</li>
+        <li><strong>Feeding the family?</strong> Biryanis and curries reheat well — order an extra for tomorrow’s lunch.</li>
+        <li><strong>Working near Nissan or the Smyrna airport?</strong> Our catering service handles office lunches across Rutherford County.</li>
+        <li><strong>Coming for dinner?</strong> Dinner is served 4:20 PM to 9:30 PM daily — plenty of time after the I-24 commute.</li>
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="worth-the-drive" eyebrow="Worth the drive" title="Which dishes are worth the drive from Smyrna?">
+    <DishGrid dishes={pick('tandoori-mix-grill', 'hyderabadi-chicken-dum-biryani', 'vijayawada-chicken-biryani', 'paneer-chilli', 'goat-curry', 'garlic-naan')} note />
+  </Section>
+</LocalPage>

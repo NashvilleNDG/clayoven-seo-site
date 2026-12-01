@@ -1,0 +1,83 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Section from '@/components/Section.astro';
+import DishGrid from '@/components/DishGrid.astro';
+import QuickFacts from '@/components/QuickFacts.astro';
+import FaqList from '@/components/FaqList.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Photo from '@/components/Photo.astro';
+import { site } from '@/data/site';
+import { pick } from '@/data/dishes';
+import { faqById } from '@/data/faqs';
+import { faqPage } from '@/lib/schema';
+
+const path = '/bar-happy-hour/';
+const title = 'Bar & Happy Hour in Murfreesboro, TN | Clayoven';
+const description = 'Happy hour 5–7 PM at Clayoven on Memorial Blvd: $7 appetizers, $6 wine, $5 beer, plus mocktails like mango mule and rosewater lemonade. Plan your visit.';
+const crumbs = [{ name: 'Bar & Happy Hour', path }];
+const H = site.happyHour;
+const faqs = [
+  ...faqById('bar', 'happy-hour', 'mocktails'),
+  { q: 'What are the best Indian bar snacks?', a: 'Chicken 65, chicken lollipop, chilli baby corn, chilli paneer and samosas are all built for sharing with a drink.' },
+  ...faqById('private-events'),
+];
+---
+<BaseLayout {title} {description} {path} {crumbs} schema={[faqPage(faqs, path)]}>
+  <PageHero
+    {crumbs}
+    eyebrow="Bar · Happy hour · Mocktails"
+    title="Bar & Happy Hour in Murfreesboro"
+    answer={`Clayoven – Cuisine of India at 710 Memorial Blvd Suite 220, Murfreesboro, has a bar with happy hour from ${H.time}: appetizers ${H.deals[0].price}, wine ${H.deals[1].price} and beer ${H.deals[2].price}. Pair them with Chicken 65 or chilli paneer, or try a mango mule or rosewater lemonade mocktail.`}
+    placement="page-bar"
+    image="bar"
+    secondary={{ label: 'Private events', href: '/private-events/' }}
+  />
+
+  <div class="container-x py-12"><QuickFacts placement="bar" extra={[{ label: 'Happy hour', value: `${H.time}${H.days ? ` · ${H.days}` : ''}` }]} /></div>
+
+  <Section id="happy-hour" tone="dark" eyebrow="Happy hour" title={`What are Clayoven’s happy hour deals?`}>
+    <ul class="grid gap-5 sm:grid-cols-3">
+      {H.deals.map((d) => (
+        <li class="rounded-3xl border border-white/10 bg-white/5 p-8 text-center">
+          <span class="block font-display text-6xl text-saffron">{d.price}</span>
+          <span class="mt-2 block text-lg font-semibold text-cream">{d.item}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-8 text-lg text-cream/85">Happy hour runs {H.time}{H.days ? `, ${H.days}` : ''}. <!-- TODO-CONFIRM happy hour days/times/prices before launch --></p>
+  </Section>
+
+  <Section id="mocktails" eyebrow="Zero-proof" title="Which mocktails can I order?">
+    <div class="grid items-center gap-10 lg:grid-cols-2">
+      <ul class="grid gap-4 sm:grid-cols-2">
+        {[
+          ['Mojito', 'Fresh mint and lime, muddled and topped with soda.'],
+          ['Mango Mule', 'Mango, lime and ginger fizz — sweet heat that suits spicy food.'],
+          ['Rosewater Lemonade', 'Lemonade lifted with a floral note of rose.'],
+          ['Shirley Temple', 'The cherry-red classic, for kids and grown-ups.'],
+        ].map(([t, d]) => (
+          <li class="card p-6"><h3 class="text-xl">{t}</h3><p class="mt-2 text-ink-muted">{d}</p></li>
+        ))}
+      </ul>
+      <div class="overflow-hidden rounded-[2rem]"><Photo name="bar" aspect="4/3" sizes="(min-width: 1024px) 50vw, 100vw" alt="Mango mule and rosewater lemonade mocktails at the Clayoven bar" /></div>
+    </div>
+    <p class="mt-6 text-ink-muted">Classic Indian drinks too: mango lassi ($4), chaas ($4), masala tea ($3), jaljeera ($3), Thums Up and Limca ($3).</p>
+  </Section>
+
+  <Section id="snacks" tone="tint" eyebrow="Bar bites" title="What should I eat with a drink?">
+    <DishGrid dishes={pick('chicken-65', 'chicken-lollipop', 'chilli-baby-corn', 'paneer-chilli', 'veg-samosa', 'tandoori-mix-grill')} note />
+  </Section>
+
+  <FaqList faqs={faqs} title="Bar & happy hour questions" />
+
+  <RelatedLinks links={[
+    { href: '/private-events/', title: 'Private events', text: 'Celebrate with drinks and a shared menu.' },
+    { href: '/tandoori-murfreesboro/', title: 'Tandoor plates', text: 'Kebabs and tikka built for sharing.' },
+    { href: '/indo-chinese-murfreesboro/', title: 'Indo-Chinese', text: 'Chilli paneer and lollipops.' },
+    { href: '/contact/', title: 'Find us', text: 'Directions to Memorial Blvd.' },
+  ]} />
+
+  <CtaBand title="See you at happy hour" text={`${H.time} on Memorial Blvd — or order bar bites to go.`} placement="page-bar-cta" />
+</BaseLayout>

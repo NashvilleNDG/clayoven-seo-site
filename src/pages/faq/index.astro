@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import OrderButton from '@/components/OrderButton.astro';
+import QuickFacts from '@/components/QuickFacts.astro';
+import { faqs, faqGroups } from '@/data/faqs';
+import { faqPage } from '@/lib/schema';
+import { site } from '@/data/site';
+
+const path = '/faq/';
+const title = 'FAQ: Hours, Menu, Delivery & Catering | Clayoven';
+const description = 'Clayoven Murfreesboro FAQ: hours, prices, delivery fees, vegetarian & vegan options, biryani, buffet, catering and happy hour. Get answers here.';
+const crumbs = [{ name: 'FAQ', path }];
+const groups = faqGroups();
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+---
+<BaseLayout {title} {description} {path} {crumbs} schema={[faqPage(faqs, path)]}>
+  <section class="on-dark relative overflow-hidden bg-charcoal text-cream">
+    <div class="grain pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="container-x relative py-12 sm:py-16">
+      <Breadcrumbs {crumbs} />
+      <h1 class="mt-6 text-4xl text-cream sm:text-5xl lg:text-6xl">Clayoven FAQ</h1>
+      <p class="mt-6 max-w-2xl text-lg text-cream/90 sm:text-xl" data-answer>
+        Quick answers about Clayoven – Cuisine of India, 710 Memorial Blvd Suite 220, Murfreesboro, TN: we’re open daily 11:00 AM–2:45 PM and 4:20–9:30 PM,
+        serve North and South Indian, tandoori, biryani and Indo-Chinese, and offer dine-in, takeout, {site.ordering.deliveryFee} direct delivery, catering and a bar.
+      </p>
+      <nav aria-label="FAQ topics" class="mt-8">
+        <ul class="flex flex-wrap gap-2">
+          {groups.map(([g]) => <li><a href={`#${slug(g)}`} class="inline-flex min-h-11 items-center rounded-full border border-cream/25 px-4 text-sm font-semibold text-cream no-underline hover:border-saffron hover:text-saffron">{g}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <div class="container-x grid gap-12 py-16 lg:grid-cols-12">
+    <div class="lg:col-span-8">
+      {groups.map(([g, items]) => (
+        <section id={slug(g)} class="mb-14" aria-labelledby={`${slug(g)}-h`}>
+          <h2 id={`${slug(g)}-h`} class="text-3xl">{g}</h2>
+          <div class="mt-6 divide-y divide-charcoal/10 rounded-3xl border border-charcoal/10 bg-white">
+            {items.map((f) => (
+              <details class="group px-5 sm:px-7">
+                <summary class="flex min-h-14 items-center justify-between gap-4 py-5">
+                  <h3 class="font-sans text-lg font-semibold tracking-normal">{f.q}</h3>
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-clay-100 text-clay-700 transition-transform group-open:rotate-45" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M6 0h2v6h6v2H8v6H6V8H0V6h6z" /></svg>
+                  </span>
+                </summary>
+                <div class="pb-6 pr-10 text-ink-muted" set:html={f.a} />
+              </details>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+    <aside class="lg:col-span-4">
+      <div class="lg:sticky lg:top-28">
+        <QuickFacts placement="faq" />
+        <div class="mt-6"><OrderButton placement="page-faq" class="w-full" /></div>
+      </div>
+    </aside>
+  </div>
+</BaseLayout>

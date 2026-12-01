@@ -1,0 +1,89 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Section from '@/components/Section.astro';
+import DishGrid from '@/components/DishGrid.astro';
+import QuickFacts from '@/components/QuickFacts.astro';
+import FaqList from '@/components/FaqList.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import OrderButton from '@/components/OrderButton.astro';
+import { site } from '@/data/site';
+import { pick } from '@/data/dishes';
+import { faqById } from '@/data/faqs';
+import { faqPage } from '@/lib/schema';
+import { orderUrl } from '@/lib/order';
+
+const path = '/indian-food-delivery-murfreesboro/';
+const title = 'Indian Food Delivery & Takeout in Murfreesboro | Clayoven';
+const description = 'Order Indian food delivery in Murfreesboro direct from Clayoven: $4 delivery fee, $25 minimum. Also takeout, Uber Eats & DoorDash. Order online now.';
+const crumbs = [{ name: 'Delivery & Takeout', path }];
+const O = site.ordering;
+const faqs = [
+  ...faqById('delivery', 'direct-vs-apps', 'takeout', 'order-online', 'group-order'),
+  { q: 'Does delivery reach Smyrna or La Vergne?', a: 'Delivery coverage depends on your address. Enter it at checkout on clay-oven.com/menu to see if delivery is available, or choose pickup.' },
+];
+---
+<BaseLayout {title} {description} {path} {crumbs} schema={[faqPage(faqs, path)]}>
+  <PageHero
+    {crumbs}
+    eyebrow="Delivery · Takeout · Pickup"
+    title="Indian Food Delivery & Takeout in Murfreesboro"
+    answer={`For Indian food delivery in Murfreesboro, order directly from Clayoven – Cuisine of India, 710 Memorial Blvd Suite 220, at clay-oven.com/menu: delivery is a flat ${O.deliveryFee} fee with a ${O.deliveryMinimum} minimum. Prefer pickup? Order ahead for takeout. Clayoven is also on Uber Eats and DoorDash.`}
+    placement="page-delivery"
+    image="delivery"
+  />
+
+  <div class="container-x py-12"><QuickFacts placement="delivery" extra={[{ label: 'Direct delivery', value: `${O.deliveryFee} fee · ${O.deliveryMinimum} minimum` }]} /></div>
+
+  <Section id="compare" eyebrow="Direct vs apps" title="Should I order direct or through a delivery app?">
+    <div class="prose-co overflow-x-auto">
+      <table>
+        <caption class="sr-only">Ordering options compared</caption>
+        <thead><tr><th scope="col"><span class="sr-only">Compare</span></th><th scope="col">Order direct (clay-oven.com)</th><th scope="col">Uber Eats / DoorDash</th><th scope="col">Pickup</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="!bg-cream-200 !text-charcoal">Delivery fee</th><td><strong>{O.deliveryFee} flat</strong></td><td>Set by each app</td><td>None</td></tr>
+          <tr><th scope="row" class="!bg-cream-200 !text-charcoal">Minimum order</th><td>{O.deliveryMinimum}</td><td>Set by each app</td><td>None</td></tr>
+          <tr><th scope="row" class="!bg-cream-200 !text-charcoal">Menu prices</th><td>Our menu prices</td><td>Set by each app</td><td>Our menu prices</td></tr>
+          <tr><th scope="row" class="!bg-cream-200 !text-charcoal">Group orders</th><td>Yes</td><td>Varies by app</td><td>Yes</td></tr>
+          <tr><th scope="row" class="!bg-cream-200 !text-charcoal">Best for</th><td>Most deliveries</td><td>If you already use the app</td><td>Lunch near Memorial Blvd</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <OrderButton placement="page-delivery-compare" label="Order direct" />
+      {O.uberEats && <a href={O.uberEats} rel="noopener" class="btn btn-outline">Uber Eats</a>}
+      {O.doorDash && <a href={O.doorDash} rel="noopener" class="btn btn-outline">DoorDash</a>}
+    </div>
+  </Section>
+
+  <Section id="travels" tone="tint" eyebrow="Travels well" title="What Indian food is best for delivery?"
+    lead="Curries, biryani and tandoor dishes hold their heat and texture well. These are safe bets for the drive home.">
+    <DishGrid dishes={pick('hyderabadi-chicken-dum-biryani', 'butter-chicken', 'chicken-tikka-masala', 'dal-makhani', 'tandoori-chicken', 'hakka-noodles')} note />
+    <div class="prose-co mt-8">
+      <p><strong>Tip:</strong> naan is best eaten fresh — warm it for a minute in a hot, dry pan at home. Fried starters like pani puri and Chicken 65 are best enjoyed in the restaurant.</p>
+    </div>
+  </Section>
+
+  <Section id="takeout" eyebrow="Takeout" title="How does takeout pickup work?" narrow>
+    <div class="prose-co">
+      <ol>
+        <li>Order at <a href={orderUrl('page-delivery-takeout')} rel="noopener" data-order="page-delivery-takeout">clay-oven.com/menu</a> and choose <strong>Pickup</strong>, or call {site.phone.display}.</li>
+        <li>Pick a pickup time.</li>
+        <li>Collect your order at {site.address.streetFull}, {site.address.locality}.</li>
+      </ol>
+      <p>Clayoven also has a free app for ordering, tracking orders and reordering favorites.</p>
+    </div>
+  </Section>
+
+  <FaqList faqs={faqs} title="Delivery & takeout questions" />
+
+  <RelatedLinks links={[
+    { href: '/biryani-murfreesboro/', title: 'Biryani', text: 'The ultimate delivery dish.' },
+    { href: '/indian-buffet-murfreesboro/', title: 'Lunch combo', text: '$11.99 thali-style lunch.' },
+    { href: '/indian-catering-murfreesboro/', title: 'Catering', text: 'Feeding a crowd? Order catering.' },
+    { href: '/indian-restaurant-near-mtsu/', title: 'Near MTSU', text: 'Indian food for students.' },
+  ]} />
+
+  <CtaBand title="Dinner, delivered." text={`Order direct: ${O.deliveryFee} delivery, ${O.deliveryMinimum} minimum.`} placement="page-delivery-cta" />
+</BaseLayout>

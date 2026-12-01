@@ -1,0 +1,79 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Section from '@/components/Section.astro';
+import DishGrid from '@/components/DishGrid.astro';
+import QuickFacts from '@/components/QuickFacts.astro';
+import FaqList from '@/components/FaqList.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { pick, dishes } from '@/data/dishes';
+import { faqById } from '@/data/faqs';
+import { faqPage } from '@/lib/schema';
+
+const path = '/vegetarian-indian-food-murfreesboro/';
+const title = 'Vegetarian & Vegan Indian Food in Murfreesboro | Clayoven';
+const description = 'Paneer, dal, chana masala, veg biryani and vegan-friendly Indian dishes at Clayoven on Memorial Blvd, Murfreesboro, TN. Dine in or order online today.';
+const crumbs = [{ name: 'Vegetarian & Vegan', path }];
+const faqs = [
+  ...faqById('vegetarian', 'vegan'),
+  { q: 'What is paneer?', a: 'Paneer is a fresh, mild Indian cheese that holds its shape when cooked. It soaks up sauces and chars beautifully in the tandoor — try it in saag paneer, paneer tikka masala or paneer tikka.' },
+  { q: 'What is the most filling vegetarian dish?', a: 'Chole bhatura (chickpea curry with large fried bread), paneer biryani and the vegetarian lunch combo are the most filling vegetarian choices on our menu.' },
+  ...faqById('lunch-special'),
+];
+const veganList = dishes.filter((d) => d.veganFriendly);
+---
+<BaseLayout {title} {description} {path} {crumbs} schema={[faqPage(faqs, path)]}>
+  <PageHero
+    {crumbs}
+    eyebrow="Plant-forward Indian"
+    title="Vegetarian & Vegan Indian Food in Murfreesboro"
+    answer="Yes — there is plenty of vegetarian Indian food in Murfreesboro at Clayoven – Cuisine of India, 710 Memorial Blvd Suite 220. Our menu has dozens of vegetarian dishes: paneer curries, dal, chana masala, veg biryani, pani puri, samosas and Indo-Chinese, plus traditionally vegan dishes like aloo gobi and baigan bharta."
+    placement="page-vegetarian"
+    image="palak-paneer"
+    secondary={{ label: 'Lunch combo', href: '/indian-buffet-murfreesboro/' }}
+  />
+
+  <div class="container-x py-12"><QuickFacts placement="vegetarian" extra={[{ label: 'Veg mains', value: '$14–$15' }, { label: 'Veg lunch combo', value: '$11.99' }]} /></div>
+
+  <Section id="paneer" eyebrow="Paneer & curries" title="Which vegetarian curries are most popular?">
+    <DishGrid dishes={pick('saag-paneer', 'paneer-tikka-masala', 'malai-kofta', 'dal-makhani', 'chole-bhatura', 'paneer-tikka')} note />
+    <p class="mt-6 text-ink-muted">More vegetarian mains: Veg Tikka Masala, Paneer Makhani, Shahi Paneer, Kaju Mutter Paneer, Paneer Kadai, Veg Kadai, Paneer Bhurji, Veg Korma, Kaju Lasan, Paneer Lasuni, Paneer Angara, Sham Savera, Veg Curry and Chole Poori.</p>
+  </Section>
+
+  <Section id="vegan" tone="tint" eyebrow="Vegan-friendly" title="Which Indian dishes are vegan?"
+    lead="These dishes are traditionally made without dairy or egg. Kitchens sometimes finish dishes with butter, ghee or cream, so please confirm vegan preparation when you order.">
+    <DishGrid dishes={veganList} showPhoto={false} />
+  </Section>
+
+  <Section id="street" eyebrow="Snacks & street food" title="What vegetarian starters should I order?">
+    <DishGrid dishes={pick('pani-puri', 'samosa-chaat', 'veg-samosa', 'veg-65', 'paneer-chilli', 'idli-sambhar')} note />
+  </Section>
+
+  <Section id="guide" tone="tint" eyebrow="Diet guide" title="How do I order for different diets?" narrow>
+    <div class="prose-co">
+      <table>
+        <caption class="sr-only">Ordering guide by diet</caption>
+        <thead><tr><th scope="col">Diet</th><th scope="col">Good choices</th><th scope="col">Ask about</th></tr></thead>
+        <tbody>
+          <tr><td>Vegetarian</td><td>All paneer dishes, dal, veg biryani, naan, Indo-Chinese veg dishes</td><td>—</td></tr>
+          <tr><td>Vegan</td><td>Chana masala, aloo gobi, bhindi do pyaza, baigan bharta, roti, pani puri</td><td>Butter, ghee or cream finishing</td></tr>
+          <tr><td>Egg-free vegetarian</td><td>Curries, dal, biryani, tandoor paneer</td><td>Fried rice and noodles can include egg</td></tr>
+          <tr><td>Lighter options</td><td>Tandoori paneer tikka, dal tadka, roti, garden salad</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p>Have a food allergy? Please call us before you order.</p>
+    </div>
+  </Section>
+
+  <FaqList faqs={faqs} title="Vegetarian & vegan questions" />
+
+  <RelatedLinks links={[
+    { href: '/indo-chinese-murfreesboro/', title: 'Indo-Chinese', text: 'Chilli paneer, veg Manchurian, Hakka noodles.' },
+    { href: '/biryani-murfreesboro/', title: 'Veg & paneer biryani', text: 'Including Vijayawada veg biryani.' },
+    { href: '/indian-catering-murfreesboro/', title: 'Vegetarian catering', text: 'Meat-free menus for events.' },
+    { href: '/indian-buffet-murfreesboro/', title: 'Lunch & buffet', text: 'The $11.99 veg lunch combo.' },
+  ]} />
+
+  <CtaBand title="Order vegetarian tonight" text="Paneer, dal, chana and more — pickup or delivery." placement="page-vegetarian-cta" />
+</BaseLayout>

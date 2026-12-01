@@ -1,0 +1,55 @@
+---
+import LocalPage from '@/components/LocalPage.astro';
+import Section from '@/components/Section.astro';
+import DishGrid from '@/components/DishGrid.astro';
+import { pick } from '@/data/dishes';
+import { faqById } from '@/data/faqs';
+const faqs = [
+  { q: 'How far is Clayoven from La Vergne?', a: 'Clayoven – Cuisine of India is about 20 miles from La Vergne — roughly 25–30 minutes via I-24 East — at 710 Memorial Blvd Suite 220, Murfreesboro.' },
+  { q: 'Does Clayoven deliver to La Vergne?', a: 'Delivery coverage depends on your address. Enter it at checkout on clay-oven.com/menu to check, or choose pickup.' },
+  { q: 'Can Clayoven cater in La Vergne?', a: 'Yes. Clayoven caters across Rutherford County, including La Vergne, with pickup or delivery. Send a <a href="/indian-catering-murfreesboro/#catering-form">catering request</a>.' },
+  ...faqById('vegetarian', 'lunch-special'),
+];
+---
+<LocalPage
+  path="/indian-restaurant-la-vergne-tn/"
+  title="Indian Restaurant Near La Vergne, TN | Clayoven"
+  description="Indian food near La Vergne, TN: Clayoven in Murfreesboro is about 25–30 minutes via I-24. Biryani, tandoori, vegetarian curries and catering. Order ahead."
+  crumb="Near La Vergne, TN"
+  h1="Indian Restaurant Near La Vergne, TN"
+  eyebrow="La Vergne · Rutherford County"
+  answer="Clayoven – Cuisine of India, at 710 Memorial Blvd Suite 220 in Murfreesboro, is about 20 miles from La Vergne — roughly 25–30 minutes via I-24 East. It serves biryani, tandoori, North and South Indian curries, Indo-Chinese and vegetarian dishes, with online ordering for pickup and Indian catering for La Vergne events."
+  slug="la-vergne"
+  image="tandoori-chicken"
+  area="La Vergne"
+  distance={[
+    { from: 'La Vergne City Hall area', miles: 'About 20 miles', minutes: '25–30 minutes', route: 'I-24 East toward Murfreesboro' },
+    { from: 'Waldron Rd & I-24', miles: 'About 19 miles', minutes: '25 minutes', route: 'I-24 East toward Murfreesboro' },
+  ]}
+  faqs={faqs}
+  related={[
+    { href: '/indian-catering-murfreesboro/', title: 'Catering for La Vergne', text: 'Warehouse, office and family events.' },
+    { href: '/indian-restaurant-smyrna-tn/', title: 'From Smyrna', text: 'Directions from Smyrna.' },
+    { href: '/tandoori-murfreesboro/', title: 'Tandoori & naan', text: 'From our clay oven.' },
+    { href: '/vegetarian-indian-food-murfreesboro/', title: 'Vegetarian', text: 'Meat-free Indian favorites.' },
+  ]}
+>
+  <Fragment slot="directions">
+    <p>From La Vergne, take I-24 East past Smyrna toward Murfreesboro and follow your map app into central Murfreesboro. Clayoven is on Memorial Blvd, a few minutes north of the historic Public Square — set your GPS to <strong>710 Memorial Blvd, Suite 220</strong>.</p>
+  </Fragment>
+
+  <Section id="teams" tone="tint" eyebrow="Groups & shifts" title="Can Clayoven feed a La Vergne team or warehouse crew?">
+    <div class="prose-co">
+      <p>La Vergne is home to a lot of distribution and logistics workplaces along the I-24 corridor. If you’re organizing a team lunch, shift celebration or holiday meal, our <a href="/indian-catering-murfreesboro/">catering service</a> covers Rutherford County with pickup or delivery.</p>
+      <ul>
+        <li><strong>Crowd-pleasers:</strong> butter chicken, chicken tikka masala, biryani and naan.</li>
+        <li><strong>Vegetarian coworkers:</strong> chana masala, dal tadka and paneer tikka masala.</li>
+        <li><strong>Small team?</strong> Use online group ordering so everyone picks their own dish.</li>
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="menu" eyebrow="What to order" title="What should first-time visitors from La Vergne order?">
+    <DishGrid dishes={pick('butter-chicken', 'tandoori-chicken', 'hyderabadi-chicken-dum-biryani', 'saag-paneer', 'garlic-naan', 'gulab-jamun')} note />
+  </Section>
+</LocalPage>

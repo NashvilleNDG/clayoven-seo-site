@@ -1,0 +1,59 @@
+---
+import LocalPage from '@/components/LocalPage.astro';
+import Section from '@/components/Section.astro';
+import DishGrid from '@/components/DishGrid.astro';
+import { pick } from '@/data/dishes';
+import { faqById } from '@/data/faqs';
+import { site } from '@/data/site';
+const L = site.lunchSpecial;
+const faqs = [
+  ...faqById('near-mtsu'),
+  { q: 'Is there a cheap Indian lunch near MTSU?', a: `Yes. Clayoven’s lunch combo is ${L.price} — two curries, rice, an appetizer, naan and dessert — served ${L.days}, ${L.time}.` },
+  ...faqById('group-order', 'vegetarian', 'hours'),
+  { q: 'Can Clayoven cater a student organization event?', a: 'Yes. Clayoven caters parties and celebrations in Murfreesboro, with pickup or delivery. Use the <a href="/indian-catering-murfreesboro/#catering-form">catering request form</a> with your date and guest count.' },
+];
+---
+<LocalPage
+  path="/indian-restaurant-near-mtsu/"
+  title="Indian Restaurant Near MTSU, Murfreesboro | Clayoven"
+  description="Indian food about 2 miles from MTSU: $11.99 lunch combos, biryani, butter chicken and vegetarian dishes at Clayoven. Order ahead for pickup."
+  crumb="Near MTSU"
+  h1="Indian Restaurant Near MTSU"
+  eyebrow="Blue Raiders, this one’s for you"
+  answer={`Looking for Indian food near MTSU? Clayoven – Cuisine of India is about two miles west of campus at 710 Memorial Blvd Suite 220, Murfreesboro. Try the ${L.price} lunch combo, biryani, butter chicken or vegetarian curries — or order ahead online for pickup between classes.`}
+  slug="mtsu"
+  image="thali"
+  area="MTSU"
+  distance={[
+    { from: 'MTSU campus (center)', miles: 'About 2 miles', minutes: 'Under 10 minutes', route: 'West toward downtown Murfreesboro, then north onto Memorial Blvd' },
+    { from: 'Murfreesboro Public Square', miles: 'Under 1 mile', minutes: 'About 3 minutes', route: 'North on Memorial Blvd' },
+  ]}
+  faqs={faqs}
+  related={[
+    { href: '/indian-buffet-murfreesboro/', title: 'Lunch combo & buffet', text: `The ${L.price} thali-style lunch.` },
+    { href: '/indian-food-delivery-murfreesboro/', title: 'Delivery & takeout', text: `Direct delivery: ${site.ordering.deliveryFee} fee.` },
+    { href: '/vegetarian-indian-food-murfreesboro/', title: 'Vegetarian', text: 'Paneer, dal and veg biryani.' },
+    { href: '/blog/indian-food-guide-first-timers-murfreesboro/', title: 'First-timer’s guide', text: 'New to Indian food? Start here.' },
+  ]}
+>
+  <Fragment slot="directions">
+    <p>From campus, head west toward downtown. Clayoven is on Memorial Blvd, just north of the historic Public Square — an easy hop for lunch between classes or dinner after a late lab.</p>
+  </Fragment>
+
+  <Section id="students" tone="tint" eyebrow="Student-friendly" title="What’s good for students on a budget?">
+    <div class="prose-co">
+      <ul>
+        <li><strong>The {L.price} lunch combo</strong> — a full plate with two curries, rice, appetizer, naan and dessert ({L.days}, {L.time}).</li>
+        <li><strong>Biryani ($14–$17)</strong> — one order is a big, filling meal.</li>
+        <li><strong>Group orders</strong> — split a dorm or study-group order online so everyone picks their own dish.</li>
+        <li><strong>Pickup</strong> — order ahead and skip delivery fees entirely.</li>
+        <li><strong>Gift cards</strong> — available on our online ordering site; an easy gift for a homesick student.</li>
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="tastes-of-home" eyebrow="Taste of home" title="Where can Indian students at MTSU find home-style food?">
+    <p class="max-w-3xl text-lg text-ink-muted">If you grew up on Hyderabadi biryani, idli sambhar, chole bhatura, vada pav or egg ghotala, you’ll find them on our menu — alongside Indo-Chinese favorites like Hakka noodles and chilli paneer.</p>
+    <div class="mt-10"><DishGrid dishes={pick('hyderabadi-chicken-dum-biryani', 'vijayawada-chicken-biryani', 'chole-bhatura', 'idli-sambhar', 'egg-ghotala', 'butter-chicken')} note /></div>
+  </Section>
+</LocalPage>

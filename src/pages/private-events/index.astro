@@ -1,0 +1,82 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Section from '@/components/Section.astro';
+import QuickFacts from '@/components/QuickFacts.astro';
+import FaqList from '@/components/FaqList.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import InquiryForm from '@/components/InquiryForm.astro';
+import Photo from '@/components/Photo.astro';
+import { site } from '@/data/site';
+import { faqById } from '@/data/faqs';
+import { faqPage } from '@/lib/schema';
+
+const path = '/private-events/';
+const title = 'Private Event Space in Murfreesboro, TN | Clayoven';
+const description = 'Host a birthday, team dinner or family celebration at Clayoven on Memorial Blvd, Murfreesboro: Indian food and a bar. Send an event inquiry.';
+const crumbs = [{ name: 'Private Events', path }];
+const cap = site.events.capacity;
+const faqs = [
+  ...faqById('private-events'),
+  { q: 'How many guests can Clayoven host?', a: cap ? `Clayoven can host ${cap}.` : `Capacity depends on the event format. Call ${site.phone.display} with your date and guest count and we will tell you what works.` },
+  ...faqById('bar', 'vegetarian', 'catering'),
+];
+---
+<BaseLayout {title} {description} {path} {crumbs} schema={[faqPage(faqs, path)]}>
+  <PageHero
+    {crumbs}
+    eyebrow="Private events · Murfreesboro"
+    title="Private Event Space & Party Venue in Murfreesboro"
+    answer={`Planning a party in Murfreesboro? Clayoven – Cuisine of India at 710 Memorial Blvd Suite 220 hosts private events with North and South Indian food, tandoor dishes, biryani and a bar. ${cap ? `We can host ${cap}.` : 'Tell us your date and guest count.'} Send an inquiry below or call ${site.phone.display} to plan your event.`}
+    placement="page-private-events"
+    image="private-events"
+    secondary={{ label: 'Send an inquiry', href: '#event-form' }}
+  />
+
+  <div class="container-x py-12"><QuickFacts placement="events" extra={cap ? [{ label: 'Capacity', value: cap }] : []} /></div>
+
+  <Section id="occasions" eyebrow="Occasions" title="What kinds of events can I host at Clayoven?">
+    <div class="grid items-center gap-10 lg:grid-cols-2">
+      <div class="prose-co">
+        <p>A private dinner at an Indian restaurant works for almost any celebration — shared platters, something for vegetarians and meat-eaters alike, and plenty of variety. Ideas:</p>
+        <ul>
+          <li>Birthdays and anniversaries</li>
+          <li>Team dinners and work celebrations</li>
+          <li>Graduations — including MTSU graduations</li>
+          <li>Engagement dinners and family get-togethers</li>
+          <li>Festival celebrations like Diwali dinners</li>
+        </ul>
+      </div>
+      <div class="overflow-hidden rounded-[2rem]"><Photo name="interior" aspect="4/3" sizes="(min-width: 1024px) 50vw, 100vw" /></div>
+    </div>
+  </Section>
+
+  <Section id="planning" tone="tint" eyebrow="Planning" title="How do I plan a private event?" narrow>
+    <div class="prose-co">
+      <ol>
+        <li><strong>Pick a date and time</strong> and estimate your guest count.</li>
+        <li><strong>Send an inquiry</strong> using the form below or call {site.phone.display}.</li>
+        <li><strong>Choose your food</strong> — shared starters, tandoor platters, curries, biryani, naan and dessert work well for groups.</li>
+        <li><strong>Add drinks</strong> from the bar, including <a href="/bar-happy-hour/">mocktails</a> for non-drinkers.</li>
+      </ol>
+      <p>Hosting off-site instead? Our <a href="/indian-catering-murfreesboro/">catering service</a> brings the food to you.</p>
+    </div>
+  </Section>
+
+  <section id="event-form" class="py-16 sm:py-20" aria-labelledby="ev-h">
+    <div class="container-x max-w-4xl">
+      <p class="eyebrow">Event inquiry</p>
+      <h2 id="ev-h" class="text-3xl sm:text-4xl">Tell us about your event</h2>
+      <div class="mt-8"><InquiryForm kind="Private event" id="event" /></div>
+    </div>
+  </section>
+
+  <FaqList faqs={faqs} title="Private event questions" />
+
+  <RelatedLinks links={[
+    { href: '/indian-catering-murfreesboro/', title: 'Catering', text: 'Indian food delivered to your venue.' },
+    { href: '/bar-happy-hour/', title: 'Bar & happy hour', text: 'Drinks, mocktails and bar bites.' },
+    { href: '/biryani-murfreesboro/', title: 'Biryani', text: 'A great centerpiece for groups.' },
+    { href: '/contact/', title: 'Contact', text: 'Address, hours and directions.' },
+  ]} />
+</BaseLayout>

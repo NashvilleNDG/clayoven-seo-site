@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Section from '@/components/Section.astro';
+import QuickFacts from '@/components/QuickFacts.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Photo from '@/components/Photo.astro';
+import ReviewsCta from '@/components/ReviewsCta.astro';
+
+const path = '/about/';
+const title = 'About Clayoven – Cuisine of India | Murfreesboro, TN';
+const description = 'Meet Clayoven, the Indian restaurant on Memorial Blvd in Murfreesboro: a real clay tandoor, North & South Indian cooking, Indo-Chinese, a bar and catering.';
+const crumbs = [{ name: 'About', path }];
+---
+<BaseLayout {title} {description} {path} {crumbs}>
+  <PageHero
+    {crumbs}
+    eyebrow="Our story"
+    title="About Clayoven – Cuisine of India"
+    answer="Clayoven – Cuisine of India is an Indian restaurant, bar and caterer at 710 Memorial Blvd Suite 220 in Murfreesboro, TN. We’re named for the clay tandoor at the heart of our kitchen, and we cook North and South Indian dishes, biryani and Indo-Chinese for dine-in, takeout, delivery and catering."
+    placement="page-about"
+    image="interior"
+  />
+
+  <Section id="name" eyebrow="The name" title="Why is it called Clayoven?" narrow>
+    <div class="prose-co">
+      <p>Because the clay oven — the tandoor — is where so much of our food comes from. Tandoori chicken, chicken tikka, seekh kebabs, paneer tikka and every naan are cooked inside it, at the kind of heat a regular oven can’t reach. That heat gives tandoor food its char, its light smokiness and its juicy center, and gives naan its blistered, pillowy crust.</p>
+      <p>The rest of the menu follows the same idea: time-tested Indian cooking methods, fresh ingredients and spices layered patiently rather than all at once.</p>
+    </div>
+  </Section>
+
+  <Section id="kitchen" tone="tint" eyebrow="The kitchen" title="What makes Clayoven’s menu different?">
+    <div class="grid items-center gap-10 lg:grid-cols-2">
+      <div class="prose-co">
+        <ul>
+          <li><strong>North and South under one roof.</strong> Punjabi curries and tandoor grills share the menu with idli sambhar, Chicken 65, Chettinad and Andhra-style Vijayawada biryani.</li>
+          <li><strong>Two great biryani traditions.</strong> Aromatic Hyderabadi dum biryani and fiery Vijayawada biryani — plus eight more.</li>
+          <li><strong>Indo-Chinese done properly.</strong> Hakka noodles, Manchurian and chilli paneer, the way they’re eaten in India.</li>
+          <li><strong>Street food.</strong> Pani puri, bhel puri, samosa chaat and vada pav.</li>
+          <li><strong>Vegetarian depth.</strong> Dozens of paneer, lentil, chickpea and vegetable dishes, cooked with the same care as everything else.</li>
+          <li><strong>Prepared to order</strong> for dine-in, takeout and delivery.</li>
+        </ul>
+      </div>
+      <div class="overflow-hidden rounded-[2rem]"><Photo name="tandoori-mix-grill" aspect="4/3" sizes="(min-width: 1024px) 50vw, 100vw" /></div>
+    </div>
+  </Section>
+
+  <Section id="ways" eyebrow="Ways to enjoy" title="How can I enjoy Clayoven?">
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {[
+        ['Dine in', 'A warm, casual dining room on Memorial Blvd, open for lunch and dinner every day.', '/contact/'],
+        ['Lunch combo & buffet', 'A full thali-style lunch for $11.99.', '/indian-buffet-murfreesboro/'],
+        ['Bar & happy hour', 'Beer, wine and mocktails with bar bites.', '/bar-happy-hour/'],
+        ['Takeout & delivery', 'Order direct online — $4 delivery, $25 minimum.', '/indian-food-delivery-murfreesboro/'],
+        ['Catering', 'Offices, weddings and parties across Rutherford County.', '/indian-catering-murfreesboro/'],
+        ['Private events', 'Celebrate with us.', '/private-events/'],
+      ].map(([t, d, h]) => (
+        <li><a href={h} class="card lift block h-full p-6 no-underline"><span class="font-display text-2xl text-charcoal">{t}</span><span class="mt-2 block text-ink-muted">{d}</span></a></li>
+      ))}
+    </ul>
+  </Section>
+
+  <!-- TODO: add owner / chef names, background and a photo here once supplied (strong E-E-A-T signal). -->
+
+  <div class="container-x py-4"><QuickFacts placement="about" /></div>
+  <ReviewsCta />
+  <RelatedLinks links={[
+    { href: '/biryani-murfreesboro/', title: 'Biryani', text: 'Hyderabadi vs Vijayawada.' },
+    { href: '/tandoori-murfreesboro/', title: 'The tandoor', text: 'How our clay oven cooks.' },
+    { href: '/faq/', title: 'FAQ', text: 'Hours, ordering, menu and more.' },
+    { href: '/blog/', title: 'Blog', text: 'Guides to Indian food in Murfreesboro.' },
+  ]} />
+  <CtaBand title="Come hungry." text="Open daily for lunch and dinner on Memorial Blvd." placement="page-about-cta" />
+</BaseLayout>

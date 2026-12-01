@@ -1,0 +1,102 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Section from '@/components/Section.astro';
+import QuickFacts from '@/components/QuickFacts.astro';
+import FaqList from '@/components/FaqList.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Photo from '@/components/Photo.astro';
+import { site } from '@/data/site';
+import { faqById } from '@/data/faqs';
+import { faqPage } from '@/lib/schema';
+
+const path = '/indian-buffet-murfreesboro/';
+const title = 'Indian Buffet & Lunch in Murfreesboro, TN | Clayoven';
+const description = 'Indian lunch buffet and $11.99 thali lunch combos at Clayoven, 710 Memorial Blvd, Murfreesboro: curries, rice, naan & dessert. Plan your visit.';
+const crumbs = [{ name: 'Buffet & Lunch', path }];
+const L = site.lunchSpecial;
+const B = site.buffet;
+const buffetLine = B.schedule
+  ? `Our buffet runs ${B.schedule}${B.price ? ` at ${B.price} per person` : ''}.`
+  : `Call ${site.phone.display} to confirm the buffet schedule for the day you plan to visit.`;
+const faqs = [
+  ...faqById('buffet', 'lunch-special', 'hours', 'vegetarian'),
+  { q: 'Can I get the lunch combo to go?', a: 'Yes — order online at clay-oven.com/menu for pickup or delivery during lunch hours, or call us.' },
+];
+---
+<BaseLayout {title} {description} {path} {crumbs} schema={[faqPage(faqs, path)]}>
+  <PageHero
+    {crumbs}
+    eyebrow="Lunch in Murfreesboro"
+    title="Indian Buffet & Lunch Specials in Murfreesboro"
+    answer={`Looking for an Indian lunch buffet in Murfreesboro? Clayoven – Cuisine of India at 710 Memorial Blvd Suite 220 offers a buffet and a ${L.price} thali-style lunch combo — two curries, rice, an appetizer, naan and dessert — served ${L.days}, ${L.time}. ${buffetLine}`}
+    placement="page-buffet"
+    image="buffet"
+    secondary={{ label: `Call ${site.phone.display}`, href: site.phone.href }}
+  />
+
+  <div class="container-x py-12">
+    <QuickFacts placement="buffet" extra={[
+      { label: 'Lunch combo', value: `${L.price} · ${L.days}, ${L.time}` },
+      { label: 'Buffet', value: B.schedule ?? `Call ${site.phone.display} for today’s schedule` },
+    ]} />
+  </div>
+
+  <Section id="buffet" eyebrow="The buffet" title="Does Clayoven have a lunch buffet?" narrow>
+    <div class="prose-co">
+      <p>Yes. Clayoven offers an Indian buffet at our Memorial Blvd restaurant. {buffetLine}</p>
+      <p>A buffet is the easiest way to try Indian food if you’re new to it: take a little of everything, find your favorites, then go back for seconds. Here’s an easy way to build a plate:</p>
+      <ol>
+        <li><strong>Start small and crunchy</strong> — an appetizer with a spoonful of chutney.</li>
+        <li><strong>Add rice first, then curries beside it</strong> (not on top), so each one keeps its own flavor.</li>
+        <li><strong>Mix mild and bold</strong> — pair a creamy curry with a spicier one.</li>
+        <li><strong>Grab naan</strong> to scoop instead of a fork — that’s how it’s meant to be eaten.</li>
+        <li><strong>Save room for dessert.</strong></li>
+      </ol>
+    </div>
+  </Section>
+
+  <Section id="combo" tone="tint" eyebrow="Lunch combo" title={`What comes in the ${L.price} lunch combo?`}>
+    <div class="grid items-start gap-10 lg:grid-cols-2">
+      <div class="prose-co">
+        <p>{L.description} It’s served {L.days}, {L.time}.</p>
+        <table>
+          <caption class="sr-only">Lunch combo contents</caption>
+          <thead><tr><th scope="col">On the plate</th><th scope="col">Veg Meal Combo</th><th scope="col">Non-Veg Meal Combo</th></tr></thead>
+          <tbody>
+            <tr><td>Curry of your choice</td><td>✓ vegetarian</td><td>✓ meat or vegetarian</td></tr>
+            <tr><td>Chef’s special curry</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Rice</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Appetizer</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Naan</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Dessert</td><td>✓</td><td>✓</td></tr>
+            <tr><td><strong>Price</strong></td><td><strong>{L.price}</strong></td><td><strong>{L.price}</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="overflow-hidden rounded-[2rem]"><Photo name="thali" aspect="4/3" sizes="(min-width: 1024px) 50vw, 100vw" /></div>
+    </div>
+  </Section>
+
+  <Section id="compare" eyebrow="Which one?" title="Buffet or lunch combo — which should I choose?" narrow>
+    <div class="prose-co">
+      <ul>
+        <li><strong>Choose the buffet</strong> if you want variety, are dining in with a group, or are trying Indian food for the first time.</li>
+        <li><strong>Choose the lunch combo</strong> if you want a set, complete plate at a fixed {L.price} price — and it works for takeout.</li>
+        <li><strong>Short on time?</strong> Order the combo online for pickup and skip the wait — handy for MTSU students and nearby offices.</li>
+      </ul>
+    </div>
+  </Section>
+
+  <FaqList faqs={faqs} title="Buffet & lunch questions" />
+
+  <RelatedLinks links={[
+    { href: '/indian-restaurant-near-mtsu/', title: 'Near MTSU', text: 'A quick Indian lunch near campus.' },
+    { href: '/vegetarian-indian-food-murfreesboro/', title: 'Vegetarian', text: 'The veg combo and paneer favorites.' },
+    { href: '/indian-catering-murfreesboro/', title: 'Office lunch catering', text: 'Feed the whole team.' },
+    { href: '/biryani-murfreesboro/', title: 'Biryani', text: 'Hyderabadi and Vijayawada styles.' },
+  ]} />
+
+  <CtaBand title="Lunch, sorted." text={`Order the ${L.price} combo online for pickup or delivery.`} placement="page-buffet-cta" />
+</BaseLayout>

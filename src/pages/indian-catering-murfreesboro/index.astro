@@ -1,0 +1,99 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Section from '@/components/Section.astro';
+import QuickFacts from '@/components/QuickFacts.astro';
+import FaqList from '@/components/FaqList.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import InquiryForm from '@/components/InquiryForm.astro';
+import Photo from '@/components/Photo.astro';
+import { site } from '@/data/site';
+import { faqById } from '@/data/faqs';
+import { faqPage, cateringService, restaurant } from '@/lib/schema';
+
+const path = '/indian-catering-murfreesboro/';
+const title = 'Indian Catering in Murfreesboro, TN | Clayoven';
+const description = 'Indian catering for weddings, offices and parties in Murfreesboro & Rutherford County: biryani, curries, tandoori, naan. Request a quote today.';
+const crumbs = [{ name: 'Catering', path }];
+const faqs = faqById('catering', 'catering-how', 'catering-cost', 'vegetarian', 'group-order', 'private-events');
+
+const occasions = [
+  { id: 'weddings', t: 'Weddings & engagements', d: 'Sangeet, mehndi, reception or a rehearsal dinner — a spread of biryani, paneer and chicken curries, tandoori starters and naan that feeds mixed vegetarian and non-vegetarian guest lists.', img: 'catering' as const },
+  { id: 'corporate', t: 'Corporate & office lunches', d: 'Team lunches, client meetings and training days across Murfreesboro. Curries, rice and naan hold well and serve quickly — and our online ordering supports group orders for smaller teams.', img: 'delivery' as const },
+  { id: 'parties', t: 'Birthdays, parties & celebrations', d: 'Graduations, birthdays, holidays and religious or cultural celebrations. Mix crowd-pleasers like butter chicken with street-food starters such as samosas and chilli paneer.', img: 'private-events' as const },
+];
+---
+<BaseLayout {title} {description} {path} {crumbs} schema={[restaurant(), cateringService(), faqPage(faqs, path)]}>
+  <PageHero
+    {crumbs}
+    eyebrow="Catering · Rutherford County"
+    title="Indian Catering in Murfreesboro, TN"
+    answer="Clayoven – Cuisine of India, 710 Memorial Blvd Suite 220, Murfreesboro, caters weddings, office lunches, parties and celebrations across Murfreesboro, Smyrna, La Vergne and Rutherford County. Choose biryani, curries, tandoori, Indo-Chinese, naan and desserts for pickup or delivery — send a request below or call (615) 962-7161."
+    placement="page-catering"
+    image="catering"
+    secondary={{ label: 'Request a quote', href: '#catering-form' }}
+  />
+
+  <div class="container-x py-12"><QuickFacts placement="catering" title="Catering quick facts" extra={[{ label: 'Catering', value: 'Pickup or delivery' }, { label: 'Service area', value: site.areaServed.join(', ') }]} /></div>
+
+  {occasions.map((o, i) => (
+    <Section id={o.id} tone={i % 2 ? 'tint' : 'plain'} eyebrow="Catering for" title={o.t}>
+      <div class="grid items-center gap-10 lg:grid-cols-2">
+        <p class="text-lg text-ink-muted">{o.d}</p>
+        <div class="overflow-hidden rounded-[2rem]"><Photo name={o.img} aspect="16/10" sizes="(min-width: 1024px) 50vw, 100vw" /></div>
+      </div>
+    </Section>
+  ))}
+
+  <Section id="menus" tone="tint" eyebrow="Trays & menus" title="What should I order for Indian catering?"
+    lead="Every event is different, so we plan quantities with you. These combinations are a good starting point.">
+    <div class="prose-co overflow-x-auto">
+      <table>
+        <caption class="sr-only">Catering menu ideas by event</caption>
+        <thead><tr><th scope="col">Event</th><th scope="col">Crowd-pleasers</th><th scope="col">Vegetarian picks</th><th scope="col">Add-ons</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Office lunch</strong></td><td>Butter chicken, chicken tikka masala, rice</td><td>Chana masala, dal tadka</td><td>Naan, samosas, gulab jamun</td></tr>
+          <tr><td><strong>Wedding / large party</strong></td><td>Hyderabadi chicken dum biryani, tandoori chicken, goat curry</td><td>Paneer tikka masala, malai kofta, veg biryani</td><td>Assorted naan, raita, ras malai</td></tr>
+          <tr><td><strong>Casual get-together</strong></td><td>Chicken 65, chilli chicken, Hakka noodles</td><td>Chilli paneer, veg Manchurian, fried rice</td><td>Pani puri, samosa chaat</td></tr>
+          <tr><td><strong>Mostly vegetarian guests</strong></td><td>—</td><td>Saag paneer, dal makhani, aloo gobi, paneer biryani</td><td>Raita, papad, kheer</td></tr>
+        </tbody>
+      </table>
+      <p>Pricing depends on the dishes and the number of guests — send your guest count and menu ideas for a quote. <!-- TODO: add per-person packages / tray sizes & prices once the owner confirms them --></p>
+    </div>
+  </Section>
+
+  <Section id="how-to-order" eyebrow="How it works" title="How do I book catering with Clayoven?">
+    <ol class="grid gap-6 md:grid-cols-4">
+      {[
+        ['Send a request', 'Use the form below or call us with your date, time and guest count.'],
+        ['Plan the menu', 'Tell us what you’d like and any dietary needs or allergies.'],
+        ['Pickup or delivery', 'Collect from Memorial Blvd or have it delivered to your venue.'],
+        ['Enjoy', 'Serve, eat and take the credit.'],
+      ].map(([t, d], i) => (
+        <li class="card p-6">
+          <span class="font-display text-4xl text-clay" aria-hidden="true">{i + 1}</span>
+          <h3 class="mt-3 text-xl">{t}</h3>
+          <p class="mt-2 text-ink-muted">{d}</p>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <section id="catering-form" class="bg-cream-200/60 py-16 sm:py-20" aria-labelledby="form-h">
+    <div class="container-x max-w-4xl">
+      <p class="eyebrow">Catering request</p>
+      <h2 id="form-h" class="text-3xl sm:text-4xl">Request Indian catering</h2>
+      <p class="mt-4 text-lg text-ink-muted">Tell us about your event and we’ll be in touch.</p>
+      <div class="mt-8"><InquiryForm kind="Catering" id="catering" /></div>
+    </div>
+  </section>
+
+  <FaqList faqs={faqs} title="Catering questions" />
+
+  <RelatedLinks links={[
+    { href: '/private-events/', title: 'Private events', text: 'Host your party at Clayoven.' },
+    { href: '/biryani-murfreesboro/', title: 'Biryani', text: 'Hyderabadi and Vijayawada biryani for groups.' },
+    { href: '/blog/plan-indian-catering-wedding-office-party/', title: 'Catering planning guide', text: 'How to plan Indian catering for a wedding or office.' },
+    { href: '/vegetarian-indian-food-murfreesboro/', title: 'Vegetarian menus', text: 'For mixed or fully vegetarian groups.' },
+  ]} />
+</BaseLayout>

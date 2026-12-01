@@ -1,0 +1,87 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Section from '@/components/Section.astro';
+import DishGrid from '@/components/DishGrid.astro';
+import QuickFacts from '@/components/QuickFacts.astro';
+import FaqList from '@/components/FaqList.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Photo from '@/components/Photo.astro';
+import { pick } from '@/data/dishes';
+import { faqById } from '@/data/faqs';
+import { faqPage } from '@/lib/schema';
+import { site } from '@/data/site';
+
+const path = '/biryani-murfreesboro/';
+const title = 'Biryani in Murfreesboro, TN | Hyderabadi & Vijayawada';
+const description = 'Hyderabadi dum biryani, fiery Vijayawada biryani, goat, shrimp, paneer & veg biryani at Clayoven on Memorial Blvd. Order online for pickup or delivery.';
+const crumbs = [{ name: 'Biryani', path }];
+const faqs = [
+  ...faqById('biryani-types', 'spice', 'delivery', 'catering'),
+  { q: 'Can I order biryani for a large group?', a: 'Yes. For parties, offices and events, order biryani by the tray through our <a href="/indian-catering-murfreesboro/">catering service</a> — tell us your guest count and we will plan the quantities with you.' },
+];
+---
+<BaseLayout {title} {description} {path} {crumbs} schema={[faqPage(faqs, path)]}>
+  <PageHero
+    {crumbs}
+    eyebrow="Biryani · Murfreesboro"
+    title="Biryani in Murfreesboro, TN"
+    answer="Clayoven – Cuisine of India at 710 Memorial Blvd Suite 220, Murfreesboro, has ten biryanis on the menu, led by Hyderabadi chicken dum biryani and fiery Vijayawada chicken biryani, plus goat, lamb, shrimp, egg, paneer and vegetable versions from $14. Dine in, take out, or order delivery online."
+    placement="page-biryani"
+    image="hyderabadi-biryani"
+    secondary={{ label: 'Biryani for a party', href: '/indian-catering-murfreesboro/' }}
+  />
+
+  <div class="container-x -mt-px py-12"><QuickFacts placement="biryani" extra={[{ label: 'Biryani prices', value: '$14 (veg/egg) – $17 (goat)' }]} /></div>
+
+  <Section id="styles" eyebrow="Know your biryani" title="What’s the difference between Hyderabadi and Vijayawada biryani?"
+    lead="Both are South Indian, both are built on basmati rice — but they eat very differently.">
+    <div class="prose-co overflow-x-auto">
+      <table>
+        <caption class="sr-only">Hyderabadi vs Vijayawada biryani compared</caption>
+        <thead><tr><th scope="col"><span class="sr-only">Compare</span></th><th scope="col">Hyderabadi chicken dum biryani</th><th scope="col">Vijayawada chicken biryani</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="!bg-cream-200 !text-charcoal">Region</th><td>Hyderabad, Telangana — the Nizams’ royal kitchens</td><td>Vijayawada, Andhra Pradesh — a modern street-and-restaurant style</td></tr>
+          <tr><th scope="row" class="!bg-cream-200 !text-charcoal">Method</th><td>Spiced chicken and rice layered in a pot, sealed and slow-cooked “dum” in their own steam</td><td>Chicken fried separately with green chilies and curry leaves, then piled on red-spiced rice</td></tr>
+          <tr><th scope="row" class="!bg-cream-200 !text-charcoal">Flavor</th><td>Aromatic — saffron, mint, fried onions, whole spices</td><td>Punchy — chili, curry leaf, a crisp-fried topping</td></tr>
+          <tr><th scope="row" class="!bg-cream-200 !text-charcoal">Heat</th><td>Medium</td><td>Hot</td></tr>
+          <tr><th scope="row" class="!bg-cream-200 !text-charcoal">Pick it if…</th><td>You want the classic, fragrant, balanced biryani</td><td>You love spice and crunch</td></tr>
+          <tr><th scope="row" class="!bg-cream-200 !text-charcoal">Price at Clayoven</th><td>$16</td><td>$16</td></tr>
+        </tbody>
+      </table>
+      <p>Want the long version? Read <a href="/blog/hyderabadi-vs-vijayawada-biryani/">Hyderabadi vs Vijayawada biryani: what’s the difference?</a></p>
+    </div>
+  </Section>
+
+  <Section id="menu" tone="tint" eyebrow="On the menu" title="Which biryanis can I order at Clayoven?">
+    <DishGrid dishes={pick('hyderabadi-chicken-dum-biryani', 'vijayawada-chicken-biryani', 'goat-biryani', 'paneer-biryani', 'veg-biryani', 'vijayawada-veg-biryani')} note />
+    <p class="mt-6 text-ink-muted">Also on the menu: lamb biryani ($16), shrimp biryani ($16), boneless chicken biryani ($16) and egg biryani ($14).</p>
+  </Section>
+
+  <Section id="how" eyebrow="Eat it right" title="How do you eat biryani?">
+    <div class="grid items-start gap-10 lg:grid-cols-2">
+      <div class="prose-co">
+        <ul>
+          <li><strong>Add raita.</strong> Cool, cucumber-flecked yogurt ($3) tames the heat and moistens the rice — essential with Vijayawada biryani.</li>
+          <li><strong>Dig to the bottom.</strong> In a dum biryani the most masala-soaked rice sits under the chicken.</li>
+          <li><strong>Pair with a starter, not a curry.</strong> Biryani is a full meal; Chicken 65 or a samosa on the side is plenty.</li>
+          <li><strong>Cool down with a mango lassi</strong> ($4) if you went for the hot stuff.</li>
+          <li><strong>Feeding a crowd?</strong> Biryani travels well, which makes it a catering favorite.</li>
+        </ul>
+      </div>
+      <div class="overflow-hidden rounded-[2rem]"><Photo name="vijayawada-biryani" aspect="4/3" sizes="(min-width: 1024px) 50vw, 100vw" /></div>
+    </div>
+  </Section>
+
+  <FaqList faqs={faqs} title="Biryani questions" />
+
+  <RelatedLinks links={[
+    { href: '/tandoori-murfreesboro/', title: 'Tandoori & naan', text: 'Chicken tikka, seekh kebab and naan from our clay oven.' },
+    { href: '/vegetarian-indian-food-murfreesboro/', title: 'Vegetarian Indian food', text: 'Paneer, dal and veg biryani for meat-free diners.' },
+    { href: '/indian-catering-murfreesboro/', title: 'Biryani catering', text: 'Trays of biryani for offices, weddings and parties.' },
+    { href: '/indian-food-delivery-murfreesboro/', title: 'Delivery & takeout', text: `Direct delivery for ${site.ordering.deliveryFee}, ${site.ordering.deliveryMinimum} minimum.` },
+  ]} />
+
+  <CtaBand title="Craving biryani tonight?" text="Order Hyderabadi or Vijayawada biryani for pickup or delivery." placement="page-biryani-cta" />
+</BaseLayout>

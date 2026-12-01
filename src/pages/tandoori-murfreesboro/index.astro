@@ -1,0 +1,86 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Section from '@/components/Section.astro';
+import DishGrid from '@/components/DishGrid.astro';
+import QuickFacts from '@/components/QuickFacts.astro';
+import FaqList from '@/components/FaqList.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Photo from '@/components/Photo.astro';
+import { pick } from '@/data/dishes';
+import { faqById } from '@/data/faqs';
+import { faqPage } from '@/lib/schema';
+
+const path = '/tandoori-murfreesboro/';
+const title = 'Tandoori Chicken & Naan in Murfreesboro, TN | Clayoven';
+const description = 'Tandoori chicken, chicken tikka, seekh kebab, paneer tikka and garlic naan from Clayoven’s clay oven on Memorial Blvd, Murfreesboro. Order now.';
+const crumbs = [{ name: 'Tandoori & Naan', path }];
+const faqs = [
+  { q: 'What is a tandoor?', a: 'A tandoor is a deep, cylindrical clay oven. Meats and paneer cook on long skewers lowered inside, and naan is slapped onto the hot clay wall, where it puffs and blisters in about a minute. It’s the oven Clayoven is named for.' },
+  { q: 'Is tandoori chicken spicy?', a: 'Tandoori chicken is medium: it is marinated in yogurt, chili and garam masala, so it is flavorful rather than fiery. For a mild option, try malai chicken.' },
+  { q: 'What’s the difference between tandoori chicken and chicken tikka?', a: 'Tandoori chicken is bone-in chicken legs; chicken tikka is boneless pieces cooked on a skewer. Both are marinated in spiced yogurt and cooked in the clay oven.' },
+  { q: 'Which naan should I order?', a: 'Garlic naan is the most popular. Butter naan is the classic, bullet naan adds green chili, cheese naan is rich, and Kashmiri naan and onion kulcha are filled breads. Roti is the lighter whole-wheat option.' },
+  ...faqById('order-online'),
+];
+---
+<BaseLayout {title} {description} {path} {crumbs} schema={[faqPage(faqs, path)]}>
+  <PageHero
+    {crumbs}
+    eyebrow="From the clay oven"
+    title="Tandoori Chicken & Naan in Murfreesboro"
+    answer="Clayoven – Cuisine of India, at 710 Memorial Blvd Suite 220 in Murfreesboro, TN, cooks its tandoori chicken, chicken tikka, malai chicken, lamb seekh kebab, paneer tikka and every naan in a traditional clay tandoor. Tandoor plates run $15–$20, naan $3–$5, for dine-in, pickup or delivery."
+    placement="page-tandoori"
+    image="tandoori-chicken"
+    secondary={{ label: 'See biryani', href: '/biryani-murfreesboro/' }}
+  />
+
+  <div class="container-x py-12"><QuickFacts placement="tandoori" extra={[{ label: 'Tandoor plates', value: '$15–$20 · Mix Grill $20' }]} /></div>
+
+  <Section id="how-it-works" eyebrow="The oven" title="How does a clay tandoor cook food?">
+    <div class="grid items-start gap-10 lg:grid-cols-2">
+      <div class="prose-co">
+        <p>A tandoor is a bell-shaped clay oven fired from the bottom. The clay soaks up heat and radiates it back evenly, while the open mouth lets intense heat roll over whatever is inside. Three things happen at once:</p>
+        <ul>
+          <li><strong>Char:</strong> marinades with yogurt and spice caramelize fast, giving tandoori chicken its blackened edges.</li>
+          <li><strong>Smoke:</strong> drips of marinade hit the heat below and flavor the meat with a light smokiness.</li>
+          <li><strong>Moisture:</strong> because cooking is quick, chicken tikka and kebabs stay juicy inside.</li>
+        </ul>
+        <p>Naan cooks differently: the dough is pressed against the hot clay wall, where it bubbles and blisters, then is peeled off and brushed with butter — or butter and garlic for <strong>garlic naan</strong>.</p>
+      </div>
+      <div class="overflow-hidden rounded-[2rem]"><Photo name="garlic-naan" aspect="4/3" sizes="(min-width: 1024px) 50vw, 100vw" /></div>
+    </div>
+  </Section>
+
+  <Section id="menu" tone="tint" eyebrow="Tandoor menu" title="What tandoori dishes does Clayoven serve?">
+    <DishGrid dishes={pick('tandoori-chicken', 'chicken-tikka', 'malai-chicken', 'lamb-seekh-kebab', 'tandoori-mix-grill', 'paneer-tikka')} note />
+    <p class="mt-6 text-ink-muted">Also from the tandoor: Tandoori Pomfret ($18), Malai Paneer Tikka ($15), Corn Kebab ($15) and Chicken Seekh Kebab ($16).</p>
+  </Section>
+
+  <Section id="breads" eyebrow="Breads" title="Which naan and breads come out of the tandoor?">
+    <DishGrid dishes={pick('garlic-naan', 'butter-naan', 'bullet-naan', 'laccha-paratha', 'roti')} showPhoto={false} />
+    <p class="mt-6 text-ink-muted">Plus plain naan ($3), cheese naan ($5), Kashmiri naan ($5), onion kulcha ($5), chapati ($3), plain paratha ($4) and aloo paratha ($5).</p>
+  </Section>
+
+  <Section id="pairing" tone="tint" eyebrow="Pairings" title="What goes with tandoori chicken?" narrow>
+    <div class="prose-co">
+      <ul>
+        <li><strong>Naan + a curry:</strong> tandoori chicken alongside <a href="/vegetarian-indian-food-murfreesboro/">dal makhani</a> and garlic naan is a complete, balanced meal for two.</li>
+        <li><strong>Mint chutney &amp; raita:</strong> cool and herby against the char.</li>
+        <li><strong>Make it a mixed grill night:</strong> the Tandoori Mix Grill gives you five tandoor items on one sizzling plate.</li>
+        <li><strong>At the bar:</strong> tandoor plates and a cold beer during <a href="/bar-happy-hour/">happy hour</a>.</li>
+      </ul>
+    </div>
+  </Section>
+
+  <FaqList faqs={faqs} title="Tandoor & naan questions" />
+
+  <RelatedLinks links={[
+    { href: '/biryani-murfreesboro/', title: 'Biryani', text: 'Hyderabadi dum and spicy Vijayawada biryani.' },
+    { href: '/indo-chinese-murfreesboro/', title: 'Indo-Chinese', text: 'Chilli paneer, Hakka noodles and Manchurian.' },
+    { href: '/indian-catering-murfreesboro/', title: 'Tandoori catering', text: 'Kebab and tikka trays for events.' },
+    { href: '/bar-happy-hour/', title: 'Bar & happy hour', text: 'Tandoor bites with beer and wine.' },
+  ]} />
+
+  <CtaBand title="Hot from the tandoor" text="Order tandoori chicken, tikka and fresh naan online." placement="page-tandoori-cta" />
+</BaseLayout>

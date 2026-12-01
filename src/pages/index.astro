@@ -1,0 +1,216 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Photo from '@/components/Photo.astro';
+import OrderButton from '@/components/OrderButton.astro';
+import DishGrid from '@/components/DishGrid.astro';
+import Divider from '@/components/Divider.astro';
+import QuickFacts from '@/components/QuickFacts.astro';
+import MapFacade from '@/components/MapFacade.astro';
+import FaqList from '@/components/FaqList.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import ReviewsCta from '@/components/ReviewsCta.astro';
+import { site, fullAddress, directionsUrl } from '@/data/site';
+import { pick } from '@/data/dishes';
+import { menuUrl } from '@/lib/order';
+import { restaurant, faqPage, type Faq } from '@/lib/schema';
+
+const title = 'Indian Restaurant in Murfreesboro, TN | Clayoven';
+const description =
+  'Clayoven – Cuisine of India on Memorial Blvd: tandoori, Hyderabadi & Vijayawada biryani, Indo-Chinese and vegetarian. Order online or book catering.';
+
+const signature = pick(
+  'hyderabadi-chicken-dum-biryani', 'vijayawada-chicken-biryani', 'tandoori-chicken', 'butter-chicken',
+  'chicken-tikka-masala', 'saag-paneer', 'pani-puri', 'paneer-chilli', 'hakka-noodles',
+);
+
+const why = [
+  { t: 'A real clay tandoor', d: 'Tandoori chicken, kebabs, paneer tikka and every naan come out of our clay oven — the source of that smoky char and blistered crust.', icon: 'M12 3c-4 3-6 6-6 9a6 6 0 0 0 12 0c0-3-2-6-6-9z' },
+  { t: 'North, South & Indo-Chinese', d: 'Punjabi curries, Hyderabadi and Vijayawada biryani, idli and Chettinad, plus wok-fired Hakka noodles and chilli paneer — one menu, one table.', icon: 'M4 6h16M4 12h16M4 18h10' },
+  { t: 'Serious about vegetarian', d: 'Paneer, lentils, chickpeas, okra, eggplant and more — dozens of vegetarian dishes cooked with the same care as the meat ones.', icon: 'M5 19c8 0 14-6 14-14C11 5 5 11 5 19zm0 0 7-7' },
+  { t: 'Easy to order', d: `Dine in, pick up, or get direct delivery for a ${site.ordering.deliveryFee} fee (${site.ordering.deliveryMinimum} minimum). Catering for offices, parties and celebrations.`, icon: 'M6 7h12l-1 13H7zM9 7a3 3 0 0 1 6 0' },
+];
+
+const areas = [
+  { href: '/indian-restaurant-near-mtsu/', t: 'Indian restaurant near MTSU', d: 'A short drive from campus — lunch combos, biryani and late-afternoon dinner.' },
+  { href: '/indian-restaurant-smyrna-tn/', t: 'Indian restaurant near Smyrna', d: 'A quick trip down I-24 for tandoori, biryani and catering.' },
+  { href: '/indian-restaurant-la-vergne-tn/', t: 'Indian restaurant near La Vergne', d: 'Indian food worth the drive — plus pickup and catering for groups.' },
+];
+
+const faqs: Faq[] = [
+  { q: 'What kind of Indian food does Clayoven serve?', a: 'Clayoven – Cuisine of India serves North and South Indian food: clay-oven tandoori and naan, curries such as butter chicken and saag paneer, Hyderabadi and Vijayawada biryani, Indo-Chinese dishes like Hakka noodles and chilli paneer, and plenty of vegetarian options.' },
+  { q: 'Where is Clayoven located in Murfreesboro?', a: `We are at ${fullAddress}, on Memorial Blvd in Murfreesboro, TN. Call ${site.phone.display} or tap Directions for turn-by-turn navigation.` },
+  { q: 'What are Clayoven’s hours?', a: 'We are open daily for lunch from 11:00 AM to 2:45 PM and for dinner from 4:20 PM to 9:30 PM.' },
+  { q: 'Does Clayoven deliver?', a: `Yes. Order directly on our website for delivery with a ${site.ordering.deliveryFee} delivery fee and a ${site.ordering.deliveryMinimum} minimum order. We are also on Uber Eats and DoorDash, and takeout pickup is available.` },
+  { q: 'Is there an Indian lunch special in Murfreesboro?', a: `Yes. Our lunch combo is ${site.lunchSpecial.price} and is served ${site.lunchSpecial.days}, ${site.lunchSpecial.time}: your choice of curry, a chef’s special curry, rice, an appetizer, naan and dessert, in vegetarian or non-vegetarian versions.` },
+  { q: 'Does Clayoven do catering?', a: 'Yes. Clayoven caters office meals, family gatherings, weddings and celebrations in Murfreesboro and across Rutherford County, with pickup or delivery. <a href="/indian-catering-murfreesboro/">Send a catering request</a>.' },
+];
+---
+<BaseLayout title={title} description={description} path="/" schema={[restaurant(), faqPage(faqs, '/')]}>
+  <!-- HERO -->
+  <section class="on-dark relative isolate overflow-hidden bg-charcoal text-cream">
+    <div class="absolute inset-0 -z-10">
+      <Photo name="hero" priority aspect="auto" sizes="100vw" class="h-full w-full" />
+    </div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-charcoal via-charcoal/85 to-charcoal/30" aria-hidden="true"></div>
+    <div class="absolute inset-0 -z-10 grain opacity-80" aria-hidden="true"></div>
+
+    <div class="container-x py-20 sm:py-28 lg:py-36">
+      <div class="max-w-3xl">
+        <p class="eyebrow">Memorial Blvd · Murfreesboro, Tennessee</p>
+        <h1 class="text-[2.6rem] leading-[1.05] text-cream sm:text-6xl lg:text-7xl">
+          Indian Restaurant in Murfreesboro, TN — <span class="text-saffron">Clayoven</span>
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-cream/90 sm:text-xl" data-answer>
+          Clayoven – Cuisine of India is an Indian restaurant, bar and caterer at 710 Memorial Blvd Suite 220 in Murfreesboro, TN.
+          We cook North and South Indian dishes, clay-oven tandoori, Hyderabadi and Vijayawada biryani and Indo-Chinese favorites —
+          open daily for lunch and dinner, with dine-in, takeout, delivery and catering.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <OrderButton placement="hero" class="text-lg" />
+          <a href="/indian-catering-murfreesboro/" class="btn btn-ghost text-lg text-cream">View catering</a>
+        </div>
+      </div>
+
+      <ul class="mt-14 grid max-w-4xl gap-px overflow-hidden rounded-2xl bg-white/10 text-sm ring-1 ring-white/10 sm:grid-cols-3" aria-label="Visit information">
+        <li class="bg-charcoal/70 p-4 backdrop-blur">
+          <span class="block text-xs font-semibold uppercase tracking-widest text-saffron">Open daily</span>
+          11:00 AM–2:45 PM · 4:20–9:30 PM
+        </li>
+        <li class="bg-charcoal/70 p-4 backdrop-blur">
+          <span class="block text-xs font-semibold uppercase tracking-widest text-saffron">Find us</span>
+          <a href={directionsUrl} rel="noopener" class="text-cream no-underline hover:underline">{site.address.streetFull}, {site.address.locality}</a>
+        </li>
+        <li class="bg-charcoal/70 p-4 backdrop-blur">
+          <span class="block text-xs font-semibold uppercase tracking-widest text-saffron">Call</span>
+          <a href={site.phone.href} class="text-cream no-underline hover:underline">{site.phone.display}</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SIGNATURE DISHES -->
+  <section class="py-20 sm:py-24" aria-labelledby="sig-title">
+    <div class="container-x">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl">
+          <p class="eyebrow">Signature dishes</p>
+          <h2 id="sig-title" class="text-4xl sm:text-5xl">What to order at Clayoven</h2>
+          <p class="mt-4 text-lg text-ink-muted">Nine great places to start — from smoky tandoor plates to two very different biryanis.</p>
+        </div>
+        <a href={menuUrl('home_signature')} rel="noopener" data-order="home_signature" class="btn btn-outline shrink-0">See the full menu</a>
+      </div>
+      <div class="mt-12"><DishGrid dishes={signature} note /></div>
+    </div>
+  </section>
+
+  <Divider class="container-x" />
+
+  <!-- WHY CLAYOVEN -->
+  <section class="py-20 sm:py-24" aria-labelledby="why-title">
+    <div class="container-x">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Why Clayoven</p>
+        <h2 id="why-title" class="text-4xl sm:text-5xl">Why is Clayoven a favorite for Indian food in Murfreesboro?</h2>
+      </div>
+      <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {why.map((w) => (
+          <li class="card p-7" data-reveal>
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-clay text-cream" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={w.icon} /></svg>
+            </span>
+            <h3 class="mt-5 text-2xl">{w.t}</h3>
+            <p class="mt-3 text-ink-muted">{w.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- LUNCH / BUFFET -->
+  <section class="bg-cream-200/60 py-20 sm:py-24" aria-labelledby="lunch-title">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-2">
+      <div class="overflow-hidden rounded-[2rem]" data-reveal><Photo name="thali" aspect="16/10" sizes="(min-width: 1024px) 50vw, 100vw" /></div>
+      <div data-reveal>
+        <p class="eyebrow">Lunch in Murfreesboro</p>
+        <h2 id="lunch-title" class="text-4xl sm:text-5xl">A full Indian lunch for {site.lunchSpecial.price}</h2>
+        <p class="mt-5 text-lg text-ink-muted">
+          Our thali-style lunch combo gives you two curries, rice, an appetizer, naan and dessert on one plate — vegetarian or non-vegetarian.
+          It’s served {site.lunchSpecial.days}, {site.lunchSpecial.time}.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/indian-buffet-murfreesboro/" class="btn btn-primary">Lunch buffet &amp; specials</a>
+          <OrderButton placement="home_lunch" variant="outline" label="Order lunch" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Catering for offices, weddings & parties"
+    text="Trays of biryani, curries, tandoori and naan for groups across Murfreesboro and Rutherford County — pickup or delivery."
+    placement="home_catering_band"
+    secondary={{ label: 'Plan your catering', href: '/indian-catering-murfreesboro/' }}
+  />
+
+  <!-- BAR -->
+  <section class="on-dark relative overflow-hidden bg-charcoal py-20 text-cream sm:py-24" aria-labelledby="bar-title">
+    <div class="smoke pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="container-x relative grid items-center gap-12 lg:grid-cols-2">
+      <div data-reveal>
+        <p class="eyebrow">Bar &amp; happy hour</p>
+        <h2 id="bar-title" class="text-4xl text-cream sm:text-5xl">Drinks after work, small plates to share</h2>
+        <p class="mt-5 text-lg text-cream/85">
+          Happy hour runs {site.happyHour.time}: appetizers {site.happyHour.deals[0].price}, wine {site.happyHour.deals[1].price}, beer {site.happyHour.deals[2].price}.
+          Not drinking? Try a mango mule or rosewater lemonade with your Chicken 65.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/bar-happy-hour/" class="btn btn-saffron">Bar &amp; happy hour</a>
+          <a href="/private-events/" class="btn btn-ghost text-cream">Host a private event</a>
+        </div>
+      </div>
+      <div class="overflow-hidden rounded-[2rem] ring-1 ring-white/10" data-reveal><Photo name="bar" aspect="16/10" sizes="(min-width: 1024px) 50vw, 100vw" /></div>
+    </div>
+  </section>
+
+  <!-- AREAS -->
+  <section class="py-20 sm:py-24" aria-labelledby="areas-title">
+    <div class="container-x">
+      <p class="eyebrow">Areas we serve</p>
+      <h2 id="areas-title" class="max-w-3xl text-4xl sm:text-5xl">Indian food for Murfreesboro, MTSU, Smyrna and La Vergne</h2>
+      <ul class="mt-10 grid gap-5 md:grid-cols-3">
+        {areas.map((a) => (
+          <li>
+            <a href={a.href} class="card lift group flex h-full flex-col p-7 no-underline" data-reveal>
+              <span class="font-display text-2xl text-charcoal group-hover:text-clay-700">{a.t}</span>
+              <span class="mt-3 text-ink-muted">{a.d}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="bg-cream-200/60 py-20 sm:py-24" aria-labelledby="visit-title">
+    <div class="container-x">
+      <p class="eyebrow">Visit us</p>
+      <h2 id="visit-title" class="text-4xl sm:text-5xl">Where is Clayoven?</h2>
+      <p class="mt-4 max-w-2xl text-lg text-ink-muted">On Memorial Blvd, just north of downtown Murfreesboro’s historic Public Square.</p>
+      <div class="mt-10 grid gap-8 lg:grid-cols-2">
+        <MapFacade />
+        <QuickFacts placement="home" />
+      </div>
+    </div>
+  </section>
+
+  <ReviewsCta />
+
+  <FaqList faqs={faqs} title="Questions about Clayoven" intro="More answers on our full FAQ page." />
+  <p class="container-x -mt-10 mb-16 max-w-4xl"><a href="/faq/" class="font-semibold text-clay-700">Read all frequently asked questions →</a></p>
+
+  <CtaBand
+    title="Hungry? Your table — or your order — is ready."
+    text="Order online for pickup or delivery, or come see us on Memorial Blvd."
+    placement="home_final"
+  />
+</BaseLayout>

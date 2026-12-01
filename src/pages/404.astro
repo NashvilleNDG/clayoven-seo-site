@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import OrderButton from '@/components/OrderButton.astro';
+---
+<BaseLayout title="Page Not Found | Clayoven Murfreesboro" description="Sorry, that page isn’t here. Find our menu, catering and directions instead." path="/404/" ogImage="/og/default.png" noindex canonical={null}>
+  <section class="on-dark relative overflow-hidden bg-charcoal py-24 text-cream sm:py-32">
+    <div class="smoke pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="container-x relative max-w-3xl text-center">
+      <p class="font-display text-8xl text-saffron">404</p>
+      <h1 class="mt-4 text-4xl text-cream sm:text-5xl">This plate is empty</h1>
+      <p class="mt-5 text-lg text-cream/85">The page you’re looking for has moved or never existed. Here’s where to go instead:</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <OrderButton placement="404" variant="saffron" />
+        <a href="/" class="btn btn-ghost text-cream">Home</a>
+        <a href="/indian-catering-murfreesboro/" class="btn btn-ghost text-cream">Catering</a>
+        <a href="/contact/" class="btn btn-ghost text-cream">Contact</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

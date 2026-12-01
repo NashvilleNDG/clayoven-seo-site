@@ -1,0 +1,80 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Section from '@/components/Section.astro';
+import DishGrid from '@/components/DishGrid.astro';
+import QuickFacts from '@/components/QuickFacts.astro';
+import FaqList from '@/components/FaqList.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { pick } from '@/data/dishes';
+import { faqById } from '@/data/faqs';
+import { faqPage } from '@/lib/schema';
+
+const path = '/indo-chinese-murfreesboro/';
+const title = 'Indo-Chinese Food in Murfreesboro, TN | Clayoven';
+const description = 'Chilli paneer, Hakka noodles, Manchurian, chilli chicken and Schezwan fried rice at Clayoven, Memorial Blvd, Murfreesboro. Order Indo-Chinese online today.';
+const crumbs = [{ name: 'Indo-Chinese', path }];
+const faqs = [
+  { q: 'What is Indo-Chinese food?', a: 'Indo-Chinese is the Chinese-style cooking that grew up in India, especially in Kolkata’s Chinese community. It uses woks, soy sauce and vinegar like Chinese food, but adds Indian chilies, ginger, garlic and bold seasoning — think chilli paneer, Manchurian and Hakka noodles.' },
+  { q: 'What is the difference between chilli paneer and paneer Manchurian?', a: 'Chilli paneer is a drier stir-fry of crisp paneer with peppers, onion and green chili. Manchurian is fried paneer or vegetable dumplings simmered in a tangy soy-ginger-garlic gravy.' },
+  { q: 'Is Indo-Chinese food spicy?', a: 'Some dishes are. Schezwan fried rice and chilli chicken are hot; Hakka noodles and fried rice are mild; chilli paneer and Manchurian sit in the middle.' },
+  ...faqById('indo-chinese', 'vegetarian'),
+];
+---
+<BaseLayout {title} {description} {path} {crumbs} schema={[faqPage(faqs, path)]}>
+  <PageHero
+    {crumbs}
+    eyebrow="Wok-fired · Indian-spiced"
+    title="Indo-Chinese Food in Murfreesboro"
+    answer="For Indo-Chinese in Murfreesboro, Clayoven – Cuisine of India at 710 Memorial Blvd Suite 220 wok-fires chilli paneer, chilli baby corn, Manchurian, chilli chicken, Hakka noodles, fried rice and Schezwan fried rice, plus Manchow soup. Most dishes are $11–$14, with vegetarian versions of nearly everything."
+    placement="page-indo-chinese"
+    image="chilli-paneer"
+    secondary={{ label: 'Vegetarian menu', href: '/vegetarian-indian-food-murfreesboro/' }}
+  />
+
+  <div class="container-x py-12"><QuickFacts placement="indo-chinese" /></div>
+
+  <Section id="what" eyebrow="The style" title="What makes Indo-Chinese different from regular Chinese food?" narrow>
+    <div class="prose-co">
+      <p>Indo-Chinese cooking started with Chinese families who settled in Kolkata generations ago and adapted their wok cooking to Indian tastes. Today it’s one of the most-loved restaurant cuisines across India, and a favorite on our menu.</p>
+      <ul>
+        <li><strong>More heat:</strong> fresh green chilies and red chili sauce, not just a dash of chili oil.</li>
+        <li><strong>Ginger-garlic forward:</strong> nearly every sauce starts with a heavy hand of both.</li>
+        <li><strong>Paneer and vegetables star:</strong> vegetarian versions are as common as meat.</li>
+        <li><strong>“Dry” vs “gravy”:</strong> chilli paneer and Manchurian are often ordered dry as a starter or saucy as a main with fried rice.</li>
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="menu" tone="tint" eyebrow="On the menu" title="Which Indo-Chinese dishes should I try?">
+    <DishGrid dishes={pick('paneer-chilli', 'chilli-baby-corn', 'manchurian', 'chilli-chicken', 'hakka-noodles', 'schezwan-fried-rice', 'veg-manchow-soup', 'chicken-lollipop')} note />
+    <p class="mt-6 text-ink-muted">Also try: Chicken Manchurian ($13), Chilli Shrimp ($13), Chicken Majestic ($14), Veg Spring Roll ($8) and Hot &amp; Sour Soup ($5).</p>
+  </Section>
+
+  <Section id="combos" eyebrow="Order like a pro" title="How do I build an Indo-Chinese meal?" narrow>
+    <div class="prose-co">
+      <table>
+        <caption class="sr-only">Suggested Indo-Chinese combinations</caption>
+        <thead><tr><th scope="col">If you want…</th><th scope="col">Order</th></tr></thead>
+        <tbody>
+          <tr><td>A vegetarian feast for two</td><td>Veg Manchow soup → chilli paneer → veg Hakka noodles</td></tr>
+          <tr><td>Maximum heat</td><td>Chilli chicken + Schezwan fried rice</td></tr>
+          <tr><td>Mild and kid-friendly</td><td>Veg spring rolls + egg fried rice</td></tr>
+          <tr><td>Bar snacks</td><td>Chicken lollipop and chilli baby corn during <a href="/bar-happy-hour/">happy hour</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </Section>
+
+  <FaqList faqs={faqs} title="Indo-Chinese questions" />
+
+  <RelatedLinks links={[
+    { href: '/vegetarian-indian-food-murfreesboro/', title: 'Vegetarian & vegan', text: 'Dozens of meat-free Indian dishes.' },
+    { href: '/biryani-murfreesboro/', title: 'Biryani', text: 'Hyderabadi and Vijayawada styles.' },
+    { href: '/indian-catering-murfreesboro/', title: 'Catering', text: 'Hakka noodles and chilli paneer trays for parties.' },
+    { href: '/indian-food-delivery-murfreesboro/', title: 'Delivery', text: 'Get it delivered across Murfreesboro.' },
+  ]} />
+
+  <CtaBand title="Wok-hot Indo-Chinese, delivered" text="Order chilli paneer, Hakka noodles and more online." placement="page-indo-chinese-cta" />
+</BaseLayout>

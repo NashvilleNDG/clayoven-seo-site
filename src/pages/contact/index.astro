@@ -1,0 +1,90 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import OrderButton from '@/components/OrderButton.astro';
+import MapFacade from '@/components/MapFacade.astro';
+import Section from '@/components/Section.astro';
+import FaqList from '@/components/FaqList.astro';
+import { site, fullAddress, directionsUrl, formatTime, ALL_DAYS } from '@/data/site';
+import { faqById } from '@/data/faqs';
+import { restaurant, faqPage } from '@/lib/schema';
+
+const path = '/contact/';
+const title = 'Contact & Directions | Clayoven Murfreesboro, TN';
+const description = 'Clayoven – Cuisine of India, 710 Memorial Blvd Suite 220, Murfreesboro, TN 37129. Call (615) 962-7161. Hours, map and directions. Order online anytime.';
+const crumbs = [{ name: 'Contact', path }];
+const faqs = faqById('hours', 'location', 'takeout', 'catering-how', 'contact');
+---
+<BaseLayout {title} {description} {path} {crumbs} schema={[restaurant(), faqPage(faqs, path)]}>
+  <section class="on-dark relative overflow-hidden bg-charcoal text-cream">
+    <div class="grain pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="container-x relative py-12 sm:py-16">
+      <Breadcrumbs {crumbs} />
+      <h1 class="mt-6 text-4xl text-cream sm:text-5xl lg:text-6xl">Contact Clayoven in Murfreesboro</h1>
+      <p class="mt-6 max-w-2xl text-lg text-cream/90 sm:text-xl" data-answer>
+        Clayoven – Cuisine of India is at 710 Memorial Blvd Suite 220, Murfreesboro, TN 37129, just north of the historic Public Square.
+        Call {site.phone.display}. We’re open daily for lunch, 11:00 AM–2:45 PM, and dinner, 4:20–9:30 PM. Order online anytime for pickup or delivery.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={site.phone.href} class="btn btn-saffron">Call {site.phone.display}</a>
+        <a href={directionsUrl} rel="noopener" class="btn btn-ghost text-cream">Get directions</a>
+        <OrderButton placement="page-contact" variant="ghost" class="text-cream" />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16" aria-labelledby="visit-h">
+    <div class="container-x grid gap-10 lg:grid-cols-2">
+      <div>
+        <h2 id="visit-h" class="text-3xl sm:text-4xl">Address, phone & hours</h2>
+        <address class="mt-6 not-italic text-lg leading-relaxed">
+          <strong>{site.name}</strong><br />
+          {site.address.streetFull}<br />
+          {site.address.locality}, {site.address.region} {site.address.postalCode}<br />
+          Phone: <a href={site.phone.href} class="font-semibold text-clay-700">{site.phone.display}</a><br />
+          Email: <a href={`mailto:${site.email}`} class="font-semibold text-clay-700">{site.email}</a>
+        </address>
+
+        <h3 class="mt-10 text-2xl">Opening hours</h3>
+        <table class="mt-4 w-full max-w-md text-left">
+          <caption class="sr-only">Opening hours by day</caption>
+          <thead><tr class="border-b border-charcoal/15"><th scope="col" class="py-2">Day</th><th scope="col" class="py-2">Lunch</th><th scope="col" class="py-2">Dinner</th></tr></thead>
+          <tbody>
+            {ALL_DAYS.map((d) => {
+              const blocks = site.hours.filter((h) => h.days.includes(d));
+              return (
+                <tr class="border-b border-charcoal/10">
+                  <th scope="row" class="py-2 font-medium">{d}</th>
+                  {blocks.map((b) => <td class="py-2">{formatTime(b.opens)}–{formatTime(b.closes)}</td>)}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+
+        <h3 class="mt-10 text-2xl">Parking & arrival</h3>
+        <p class="mt-3 text-ink-muted">{site.parking ?? 'We’re in Suite 220 at 710 Memorial Blvd. Call us if you need help finding the entrance.'}</p>
+      </div>
+      <MapFacade />
+    </div>
+  </section>
+
+  <Section id="directions" tone="tint" eyebrow="Directions" title="How do I get to Clayoven?">
+    <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      {[
+        ['From downtown Murfreesboro', 'Head north from the Public Square onto Memorial Blvd — we’re a few minutes up the road.', null],
+        ['From MTSU', 'About 2 miles west of campus, under 10 minutes by car.', '/indian-restaurant-near-mtsu/'],
+        ['From Smyrna', 'About 15 miles via I-24 East — roughly 20–25 minutes.', '/indian-restaurant-smyrna-tn/'],
+        ['From La Vergne', 'About 20 miles via I-24 East — roughly 25–30 minutes.', '/indian-restaurant-la-vergne-tn/'],
+      ].map(([t, d, h]) => (
+        <li class="card p-6">
+          <h3 class="text-xl">{t}</h3>
+          <p class="mt-2 text-ink-muted">{d}</p>
+          {h && <a href={h} class="mt-3 inline-block font-semibold text-clay-700">Indian food {t.replace('From ', 'near ')} →</a>}
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <FaqList faqs={faqs} title="Visiting questions" />
+</BaseLayout>

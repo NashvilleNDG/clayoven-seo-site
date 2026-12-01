@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { site } from '@/data/site';
+const path = '/privacy/';
+const crumbs = [{ name: 'Privacy', path }];
+---
+<BaseLayout title="Privacy Policy | Clayoven – Cuisine of India" description="How clayovenmurfreesboro.com handles analytics and the information you send through our catering and event forms." {path} {crumbs}>
+  <div class="container-x max-w-3xl py-16">
+    <Breadcrumbs {crumbs} tone="dark" />
+    <h1 class="mt-6 text-4xl sm:text-5xl">Privacy policy</h1>
+    <div class="prose-co mt-8">
+      <p>This policy covers clayovenmurfreesboro.com, the website of {site.name}, {site.entityLine.split(', ').slice(1).join(', ')}.</p>
+      <h2>What we collect</h2>
+      <ul>
+        <li><strong>Inquiry forms.</strong> When you send a catering or private-event request we receive the details you enter (such as name, phone, email, event date and guest count) so we can reply. Form submissions are delivered to us by a third-party form service.</li>
+        <li><strong>Analytics.</strong> If enabled, we use Google Analytics to understand which pages are visited and which buttons are clicked. It uses cookies and collects device and usage information, not your name.</li>
+      </ul>
+      <h2>Online ordering</h2>
+      <p>“Order Now” and “Menu” links take you to our online ordering site at clay-oven.com, which has its own terms and privacy policy. Third-party delivery apps (Uber Eats, DoorDash) are governed by their own policies.</p>
+      <h2>What we don’t do</h2>
+      <p>We don’t sell your personal information, and we never put personal details in page URLs.</p>
+      <h2>Contact</h2>
+      <p>Questions? Email <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={site.phone.href}>{site.phone.display}</a>.</p>
+      <!-- TODO: have the owner review this policy (and add an effective date) before launch. -->
+    </div>
+  </div>
+</BaseLayout>

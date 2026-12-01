@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Photo from '@/components/Photo.astro';
+import QuickFacts from '@/components/QuickFacts.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { blogPosting } from '@/lib/schema';
+import { images } from '@/data/images';
+import { site } from '@/data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const path = `/blog/${post.id}/`;
+const crumbs = [{ name: 'Blog', path: '/blog/' }, { name: d.h1, path }];
+const fmt = (x: Date) => x.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const iso = (x: Date) => x.toISOString().slice(0, 10);
+const og = `/og/blog-${post.id}.png`;
+const schema = blogPosting({ title: d.h1, description: d.description, path, image: og, datePublished: iso(d.datePublished), dateModified: iso(d.dateModified) });
+---
+<BaseLayout title={d.title} description={d.description} {path} {crumbs} ogType="article" ogImage={og} schema={[schema]}>
+  <article>
+    <header class="on-dark relative overflow-hidden bg-charcoal text-cream">
+      <div class="grain pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="container-x relative max-w-4xl py-12 sm:py-16">
+        <Breadcrumbs {crumbs} />
+        <h1 class="mt-6 text-4xl text-cream sm:text-5xl">{d.h1}</h1>
+        <p class="mt-5 text-sm text-cream/80">
+          By {site.blogAuthor.name} · Published <time datetime={iso(d.datePublished)}>{fmt(d.datePublished)}</time>
+          {+d.dateModified !== +d.datePublished && <> · Updated <time datetime={iso(d.dateModified)}>{fmt(d.dateModified)}</time></>}
+        </p>
+        <p class="mt-6 text-lg text-cream/90 sm:text-xl" data-answer>{d.answer}</p>
+      </div>
+    </header>
+    <div class="container-x max-w-4xl py-12">
+      <div class="overflow-hidden rounded-[2rem]"><Photo name={d.image as keyof typeof images} priority aspect="16/9" sizes="(min-width: 896px) 896px, 100vw" /></div>
+      <div class="prose-co mt-10 text-lg"><Content /></div>
+      <div class="mt-14"><QuickFacts placement={`blog-${post.id}`} /></div>
+    </div>
+  </article>
+  <RelatedLinks links={d.related} title="Related reading" />
+  <CtaBand title="Ready to taste it?" text="Order online for pickup or delivery from Memorial Blvd." placement={`page-blog-${post.id}`} />
+</BaseLayout>
