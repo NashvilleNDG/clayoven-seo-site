@@ -1,13 +1,12 @@
 ---
 import Logo from './Logo.astro';
 import OrderButton from './OrderButton.astro';
-import { menuUrl } from '@/lib/order';
 import { site } from '@/data/site';
 interface Props { path: string }
 const { path } = Astro.props;
 const nav = [
   { label: 'Home', href: '/' },
-  { label: 'Menu', href: menuUrl('header_nav'), external: true },
+  { label: 'Menu', href: '/menu/' },
   { label: 'Buffet', href: '/indian-buffet-murfreesboro/' },
   { label: 'Catering', href: '/indian-catering-murfreesboro/' },
   { label: 'Bar & Happy Hour', href: '/bar-happy-hour/' },

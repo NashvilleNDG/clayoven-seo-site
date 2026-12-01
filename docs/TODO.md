@@ -51,4 +51,5 @@ Every open item is listed here. Fill these in `src/data/site.ts` unless another 
 
 | # | Item |
 |---|---|
-| 26 | 20 slots currently use **free Unsplash stock photos** ([STOCK-PHOTOS.md](STOCK-PHOTOS.md)). Replace them with real Clayoven photos and update the alt text. The storefront slot is empty. Shot list: [IMAGE-SHOT-LIST.md](IMAGE-SHOT-LIST.md) |
+| 26 | Dish photos are real (from the owner's Drive). **7 slots are still Unsplash stock**: lunch thali, buffet, catering, bar, dining room, private events and takeout. The storefront slot is empty. Details: [STOCK-PHOTOS.md](STOCK-PHOTOS.md). Shot list: [IMAGE-SHOT-LIST.md](IMAGE-SHOT-LIST.md) |
+| 27 | **Menu prices** on `/menu/` are copied from clay-oven.com/menu (2026-12-02). When prices or dishes change there, update `src/data/menu.ts` too. Photos for Butter Chicken, Tandoori Chicken, Saag Paneer, Garlic Naan, Gulab Jamun and Mango Lassi would fill the remaining gaps. |

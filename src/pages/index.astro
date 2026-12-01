@@ -10,10 +10,9 @@ import FaqList from '@/components/FaqList.astro';
 import ReviewsCta from '@/components/ReviewsCta.astro';
 import { site, fullAddress, directionsUrl } from '@/data/site';
 import { pick } from '@/data/dishes';
-import { menuUrl } from '@/lib/order';
 import { restaurant, faqPage, type Faq } from '@/lib/schema';
 import { getImage } from 'astro:assets';
-import heroSrc from '@/assets/images/tandoor-flame-clayoven-indian-restaurant-murfreesboro.jpg';
+import heroSrc from '@/assets/menu/hero-tandoori-mix-grill-clayoven-murfreesboro.jpg';
 
 // Preload the exact AVIF srcset the hero <picture> uses so the LCP image starts downloading immediately
 const heroAvif = await getImage({ src: heroSrc, format: 'avif', quality: 55, widths: [480, 800, 1200, 1600, 2400].filter((w) => w <= heroSrc.width) });
@@ -24,8 +23,8 @@ const description =
   'Clayoven – Cuisine of India on Memorial Blvd: tandoori, Hyderabadi & Vijayawada biryani, Indo-Chinese and vegetarian. Order online or book catering.';
 
 const [feature, ...signature] = pick(
-  'hyderabadi-chicken-dum-biryani', 'butter-chicken', 'tandoori-chicken', 'pani-puri', 'paneer-chilli',
-  'vijayawada-chicken-biryani', 'saag-paneer',
+  'hyderabadi-chicken-dum-biryani', 'chicken-tikka-masala', 'chicken-tikka', 'pani-puri', 'paneer-chilli',
+  'tandoori-mix-grill', 'paneer-tikka-masala',
 );
 
 const marquee = ['Hyderabadi Dum Biryani', 'Tandoori Chicken', 'Butter Chicken', 'Pani Puri', 'Chilli Paneer', 'Garlic Naan', 'Vijayawada Biryani', 'Hakka Noodles', 'Egg Ghotala', 'Gulab Jamun', 'Chicken 65', 'Saag Paneer'];
@@ -45,8 +44,8 @@ const boards = [
 
 const areas = [
   { href: '/indian-restaurant-near-mtsu/', t: 'Near MTSU', d: 'About 2 miles from campus — lunch combos, biryani and pickup between classes.', img: 'thali' as const },
-  { href: '/indian-restaurant-smyrna-tn/', t: 'Near Smyrna', d: 'A quick trip down I-24 for tandoori, biryani and catering.', img: 'tandoori-chicken' as const },
-  { href: '/indian-restaurant-la-vergne-tn/', t: 'Near La Vergne', d: 'Indian food worth the drive — plus pickup and catering for groups.', img: 'vijayawada-biryani' as const },
+  { href: '/indian-restaurant-smyrna-tn/', t: 'Near Smyrna', d: 'A quick trip down I-24 for tandoori, biryani and catering.', img: 'chicken-tikka-tandoor' as const },
+  { href: '/indian-restaurant-la-vergne-tn/', t: 'Near La Vergne', d: 'Indian food worth the drive — plus pickup and catering for groups.', img: 'goat-biryani' as const },
 ];
 
 const faqs: Faq[] = [
@@ -63,7 +62,7 @@ const faqs: Faq[] = [
   <!-- ═══ HERO ═══ -->
   <section class="on-dark noise relative isolate flex min-h-[calc(100svh-72px)] items-end overflow-hidden bg-charcoal text-cream lg:items-center">
     <div class="hero-drift absolute inset-0 -z-20">
-      <Photo name="hero" priority aspect="auto" sizes="100vw" class="h-full w-full" position="70% 50%" quality={55} />
+      <Photo name="hero" priority aspect="auto" sizes="100vw" class="h-full w-full" position="62% 50%" quality={55} />
     </div>
     <div class="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal via-charcoal/70 to-charcoal/20 lg:bg-gradient-to-r lg:from-charcoal lg:via-charcoal/75 lg:to-transparent" aria-hidden="true"></div>
     <div class="absolute -left-40 bottom-0 -z-10 h-[40rem] w-[40rem] rounded-full bg-clay/30 blur-3xl ember" aria-hidden="true"></div>
@@ -118,7 +117,7 @@ const faqs: Faq[] = [
           <h2 id="sig-title" class="text-4xl sm:text-6xl">What to order <span class="accent">at Clayoven</span></h2>
           <p class="mt-5 text-lg text-ink-muted">Great places to start — from smoky tandoor plates to two very different biryanis.</p>
         </div>
-        <a href={menuUrl('home_signature')} rel="noopener" data-order="home_signature" class="btn btn-outline shrink-0">See the full menu</a>
+        <a href="/menu/" class="btn btn-outline shrink-0">See the full menu</a>
       </div>
 
       <div class="mt-14 grid gap-6 lg:grid-cols-3" data-reveal-group>
@@ -128,7 +127,7 @@ const faqs: Faq[] = [
       <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
         {signature.slice(2).map((d) => <DishCard dish={d} />)}
       </div>
-      <p class="mt-6 text-sm text-ink-muted">Prices as listed on our online menu; heat levels are typical for each style. Photos are illustrative.</p>
+      <p class="mt-6 text-sm text-ink-muted">Prices as listed on our online menu; heat levels are typical for each style. <a href="/menu/">See the full menu</a>.</p>
     </div>
   </section>
 
@@ -303,7 +302,7 @@ const faqs: Faq[] = [
 
   <!-- ═══ FINAL CTA ═══ -->
   <section class="on-dark relative isolate overflow-hidden text-cream" aria-labelledby="final-title">
-    <div class="absolute inset-0 -z-20"><Photo name="butter-chicken" aspect="auto" class="h-full w-full" sizes="100vw" /></div>
+    <div class="absolute inset-0 -z-20"><Photo name="chicken-tikka-masala" aspect="auto" class="h-full w-full" sizes="100vw" /></div>
     <div class="absolute inset-0 -z-10 bg-charcoal/80" aria-hidden="true"></div>
     <div class="container-x py-24 text-center sm:py-32" data-reveal>
       <h2 id="final-title" class="mx-auto max-w-3xl text-4xl text-cream sm:text-6xl">Hungry? <span class="accent">Your order is a tap away.</span></h2>

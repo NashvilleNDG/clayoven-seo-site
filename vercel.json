@@ -11,7 +11,6 @@
       "destination": "https://clayovenmurfreesboro.com/:path",
       "permanent": true
     },
-    { "source": "/menu", "destination": "https://clay-oven.com/menu?utm_source=clayovenmurfreesboro&utm_medium=website&utm_campaign=view_menu&utm_content=redirect_menu", "permanent": false },
     { "source": "/order", "destination": "https://clay-oven.com/menu?utm_source=clayovenmurfreesboro&utm_medium=website&utm_campaign=order_now&utm_content=redirect_order", "permanent": false },
     { "source": "/catering", "destination": "/indian-catering-murfreesboro/", "permanent": true },
     { "source": "/buffet", "destination": "/indian-buffet-murfreesboro/", "permanent": true }

@@ -3,7 +3,7 @@ import Logo from './Logo.astro';
 import OrderButton from './OrderButton.astro';
 import Divider from './Divider.astro';
 import { site, fullAddress, directionsUrl, formatTime } from '@/data/site';
-import { menuUrl } from '@/lib/order';
+import { orderUrl } from '@/lib/order';
 
 const food = [
   { label: 'Biryani', href: '/biryani-murfreesboro/' },
@@ -85,7 +85,8 @@ const year = new Date().getFullYear();
         <div>
           <h2 class="font-sans text-sm font-semibold uppercase tracking-[0.16em] text-saffron">Our food</h2>
           <ul class="mt-4 space-y-2">
-            <li><a href={menuUrl('footer')} rel="noopener" data-order="footer_menu" class="text-cream/85 no-underline hover:text-cream hover:underline">Full menu &amp; online ordering</a></li>
+            <li><a href="/menu/" class="text-cream/85 no-underline hover:text-cream hover:underline">Full menu</a></li>
+            <li><a href={orderUrl('footer_links')} rel="noopener" data-order="footer_links" class="text-cream/85 no-underline hover:text-cream hover:underline">Order online</a></li>
             {food.map((l) => <li><a href={l.href} class="text-cream/85 no-underline hover:text-cream hover:underline">{l.label}</a></li>)}
           </ul>
         </div>

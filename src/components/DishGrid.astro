@@ -9,7 +9,7 @@ const { dishes, showPhoto = true, note = false } = Astro.props;
 </div>
 {note && (
   <p class="mt-6 text-sm text-ink-muted">
-    Prices as listed on our online menu; heat levels are typical for each style. Photos are illustrative.
+    Prices as listed on our online menu; heat levels are typical for each style.
     {dishes.some((d) => d.veganFriendly) && ' *Vegan-friendly dishes are traditionally made without dairy or egg — please confirm vegan preparation when you order.'}
   </p>
 )}

@@ -1,24 +1,17 @@
-# Stock photos (temporary)
+# Photos: real vs. stock
 
-Every image on the site right now is a **free-licence stock photo from Unsplash** ([Unsplash License](https://unsplash.com/license): free for commercial use, no attribution required). They are stand-ins, **not photos of Clayoven's food or rooms**. Replace them with real photos before or soon after launch. Real photos build trust and help Google Business Profile and local SEO.
+## Real Clayoven photos
+All dish photos are now **real Clayoven photos** from the owner's Google Drive folder (shared 2026-12-02). They live in `src/assets/menu/` as `<dish>-clayoven-murfreesboro.jpg`, resized to 1600px wide. They're used on `/menu/`, in the dish cards, on the homepage and in the page heroes. `hero-tandoori-mix-grill-clayoven-murfreesboro.jpg` is the homepage hero: the mix-grill photo on a widened, feathered marble background so the headline has room on the left.
 
-To replace one, overwrite the file in `src/assets/images/` with the same name, then update its `alt` in `src/data/images.ts`.
+Some Drive photos aren't used because the dish isn't on the current online menu: Cut Mirchi, Sev Puri, Hara Bhara Kabab, Puri, Bhatura, Cheese Angoori, Coconut Curry, the Monagadi dishes, Mushroom Makhani, Methi Malai Muttar, Lamb Chops, Lamb Boti Kebab, Karai Kudi, Sambar Soup, Coffee, Sparkling Water and DSC08324 (an unnamed mango drink). Veg Pakora isn't used either, because the menu lists *Onion* Pakora. If any of these dishes are added to the menu, copy the photo in and set `photo` in `src/data/menu.ts`.
+
+Menu items still without a photo show as text rows with prices, so nothing looks broken. Among them: Butter Chicken, Tandoori Chicken, Saag Paneer, Garlic & Butter Naan, Gulab Jamun, Mango Lassi, Vijayawada Biryani, Dal Makhani and Veg Samosa.
+
+## Still stock (free Unsplash photos, Unsplash License)
+These slots have no matching real photo yet: the lunch thali, buffet, catering, bar, dining room, private events and takeout. They are stand-ins, **not photos of Clayoven**. Replace them by overwriting the file in `src/assets/images/` with the same name, then update its `alt` in `src/data/images.ts`.
 
 | File | Unsplash photo |
 |---|---|
-| `tandoor-flame-clayoven-indian-restaurant-murfreesboro.jpg` | https://images.unsplash.com/photo-1524239077444-27413e763bba |
-| `hyderabadi-chicken-dum-biryani-clayoven-murfreesboro.jpg` | https://images.unsplash.com/photo-1642821373181-696a54913e93 |
-| `vijayawada-chicken-biryani-clayoven-murfreesboro.jpg` | https://images.unsplash.com/photo-1644677867331-03f28942e35c |
-| `tandoori-chicken-clay-oven-murfreesboro.jpg` | https://images.unsplash.com/photo-1617692855027-33b14f061079 |
-| `tandoori-mixed-grill-platter-clayoven.jpg` | https://images.unsplash.com/photo-1705359573325-f2006d5e459f |
-| `butter-chicken-murfreesboro-clayoven.jpg` | https://images.unsplash.com/photo-1728910107534-e04e261768ae |
-| `chicken-tikka-masala-clayoven-murfreesboro.jpg` | https://images.unsplash.com/photo-1708782341807-ed35fc16b4ea |
-| `palak-paneer-vegetarian-indian-food-murfreesboro.jpg` | https://images.unsplash.com/photo-1589647363585-f4a7d3877b10 |
-| `pani-puri-indian-street-food-murfreesboro.jpg` | https://images.unsplash.com/photo-1708782340380-a1615fb5b250 |
-| `chilli-paneer-indo-chinese-murfreesboro.jpg` | https://images.unsplash.com/photo-1690401767645-595de0e0e5f8 |
-| `hakka-noodles-indo-chinese-clayoven.jpg` | https://images.unsplash.com/photo-1617622141675-d3005b9067c5 |
-| `garlic-naan-tandoor-bread-murfreesboro.jpg` | https://images.unsplash.com/photo-1640625314547-aee9a7696589 |
-| `gulab-jamun-indian-dessert-murfreesboro.jpg` | https://images.unsplash.com/photo-1593701461250-d7b22dfd3a77 |
 | `indian-lunch-buffet-murfreesboro-clayoven.jpg` | https://images.unsplash.com/photo-1742281257687-092746ad6021 |
 | `lunch-thali-combo-clayoven-murfreesboro.jpg` | https://images.unsplash.com/photo-1680993032090-1ef7ea9b51e5 |
 | `indian-catering-trays-murfreesboro-clayoven.jpg` | https://images.unsplash.com/photo-1742281257707-0c7f7e5ca9c6 |

@@ -24,6 +24,7 @@ ico.writeUInt16LE(1, 10); ico.writeUInt16LE(32, 12); ico.writeUInt32LE(png32.len
 writeFileSync(new URL('favicon.ico', root), Buffer.concat([ico, png32]));
 
 const pages = {
+  menu: ['Clayoven Menu', 'Prices & photos · Murfreesboro, TN'],
   default: ['Indian Restaurant, Bar & Catering', 'Murfreesboro, TN'],
   home: ['Indian Restaurant in Murfreesboro, TN', 'Tandoori · Biryani · Indo-Chinese'],
   'indian-buffet-murfreesboro': ['Indian Buffet & Lunch Specials', '$11.99 lunch combo · Murfreesboro'],

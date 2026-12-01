@@ -1,6 +1,7 @@
 /**
- * Image slots. Currently filled with free-licence Unsplash STOCK photos (see docs/STOCK-PHOTOS.md) —
- * replace them with real Clayoven photos and update each alt to match. To use a real photo, save it in  src/assets/images/  with EXACTLY the `file`
+ * Image slots. Dish slots use REAL Clayoven photos (src/assets/menu); the room/event/bar/thali slots
+ * are still free-licence Unsplash STOCK photos (see docs/STOCK-PHOTOS.md) — replace those with real
+ * photos and update each alt to match. To use a real photo, save it in  src/assets/images/  with EXACTLY the `file`
  * name below (any of .jpg / .jpeg / .png / .webp). <Photo> picks it up automatically at build
  * time and generates AVIF/WebP srcsets. Until then a styled placeholder block is shown.
  *
@@ -18,84 +19,74 @@ export interface ImageSlot {
 }
 
 export const images = {
+  // ── Real Clayoven dish photos (src/assets/menu, from the owner's Drive, 2026-12-02) ──
   hero: {
-    file: 'tandoor-flame-clayoven-indian-restaurant-murfreesboro',
-    width: 2400, height: 1350, tone: 'charcoal',
-    alt: 'Charred tandoori tikka garnished with cilantro on a cast-iron sizzler platter',
-    shot: 'Hero. Tandoor mouth with flame / skewers going in, or a sizzling platter fresh off the tandoor. Dark, moody, warm light. Leave the left 40% calm for headline text.',
+    file: 'hero-tandoori-mix-grill-clayoven-murfreesboro',
+    width: 2400, height: 1036, tone: 'charcoal',
+    alt: 'Clayoven’s tandoori mix grill on a sizzler platter with mint chutney',
+    shot: 'Real photo.',
   },
   'hyderabadi-biryani': {
-    file: 'hyderabadi-chicken-dum-biryani-clayoven-murfreesboro',
-    width: 1600, height: 1200, tone: 'saffron',
-    alt: 'Chicken biryani served in a clay pot with a bowl of raita',
-    shot: 'Overhead or 45° of Hyderabadi dum biryani in a handi, lid just lifted, steam visible, raita on the side.',
+    file: 'chicken-biryani-clayoven-murfreesboro',
+    width: 1600, height: 1073, tone: 'saffron',
+    alt: 'Chicken dum biryani at Clayoven, served with raita',
+    shot: 'Real photo.',
   },
-  'vijayawada-biryani': {
-    file: 'vijayawada-chicken-biryani-clayoven-murfreesboro',
-    width: 1600, height: 1200, tone: 'clay',
-    alt: 'Spicy chicken biryani with green chilies, lime and chutneys',
-    shot: 'Vijayawada biryani on a plate — show the fried chicken pieces, green chilies and curry leaves on top.',
+  'goat-biryani': {
+    file: 'goat-biryani-clayoven-murfreesboro',
+    width: 1600, height: 1073, tone: 'clay',
+    alt: 'Goat biryani at Clayoven with sliced onion and raita',
+    shot: 'Real photo.',
   },
-  'tandoori-chicken': {
-    file: 'tandoori-chicken-clay-oven-murfreesboro',
-    width: 1600, height: 1200, tone: 'clay',
-    alt: 'Tandoori chicken with sliced onions, naan and mint chutney',
-    shot: 'Tandoori chicken on a sizzler plate with onion rings & lemon. Capture char marks and steam.',
+  'chicken-tikka-tandoor': {
+    file: 'chicken-tikka-tandoor-clayoven-murfreesboro',
+    width: 1600, height: 1073, tone: 'clay',
+    alt: 'Chicken tikka from Clayoven’s tandoor on a sizzler platter',
+    shot: 'Real photo.',
   },
   'tandoori-mix-grill': {
-    file: 'tandoori-mixed-grill-platter-clayoven',
-    width: 1600, height: 1200, tone: 'charcoal',
-    alt: 'Chicken tikka skewers cooking over a charcoal grill',
-    shot: 'Mixed grill sizzler, low angle, steam/smoke, dark background.',
-  },
-  'butter-chicken': {
-    file: 'butter-chicken-murfreesboro-clayoven',
-    width: 1600, height: 1200, tone: 'saffron',
-    alt: 'Butter chicken with charred chicken pieces in a creamy orange sauce',
-    shot: 'Butter chicken in a copper bowl with a cream swirl, naan torn beside it.',
+    file: 'tandoori-mix-grill-clayoven-murfreesboro',
+    width: 1600, height: 1073, tone: 'charcoal',
+    alt: 'Tandoori mix grill at Clayoven on a sizzler platter',
+    shot: 'Real photo.',
   },
   'chicken-tikka-masala': {
     file: 'chicken-tikka-masala-clayoven-murfreesboro',
-    width: 1600, height: 1200, tone: 'clay',
-    alt: 'Chicken tikka masala in a dark bowl garnished with fresh herbs',
-    shot: 'Chicken tikka masala close-up showing charred tikka pieces.',
+    width: 1600, height: 1073, tone: 'clay',
+    alt: 'Chicken tikka masala at Clayoven with a bowl of basmati rice',
+    shot: 'Real photo.',
   },
-  'palak-paneer': {
-    file: 'palak-paneer-vegetarian-indian-food-murfreesboro',
-    width: 1600, height: 1200, tone: 'green',
-    alt: 'Palak paneer — cubes of paneer in a smooth green spinach curry',
-    shot: 'Saag/palak paneer in a bowl, bright green, paneer cubes visible, with roti.',
+  'paneer-tikka-masala': {
+    file: 'paneer-tikka-masala-clayoven-murfreesboro',
+    width: 1600, height: 1073, tone: 'green',
+    alt: 'Paneer tikka masala at Clayoven with a bowl of basmati rice',
+    shot: 'Real photo.',
   },
   'pani-puri': {
-    file: 'pani-puri-indian-street-food-murfreesboro',
-    width: 1600, height: 1200, tone: 'saffron',
-    alt: 'Pani puri — crisp puris filled with potato around a bowl of tangy pani',
-    shot: 'Pani puri plate with the pani in a small jug, one puri being filled. Bright, fun, close-up.',
+    file: 'pani-puri-clayoven-murfreesboro',
+    width: 1600, height: 1073, tone: 'saffron',
+    alt: 'Pani puri at Clayoven with mint and tamarind chutneys',
+    shot: 'Real photo.',
   },
   'chilli-paneer': {
-    file: 'chilli-paneer-indo-chinese-murfreesboro',
-    width: 1600, height: 1200, tone: 'clay',
-    alt: 'Chilli paneer with onions and bell peppers in a glossy red sauce',
-    shot: 'Chilli paneer in a wok-style bowl, glossy sauce, peppers and spring onion.',
+    file: 'chilli-paneer-clayoven-murfreesboro',
+    width: 1600, height: 1073, tone: 'clay',
+    alt: 'Chilli paneer with onions and peppers at Clayoven',
+    shot: 'Real photo.',
   },
   'hakka-noodles': {
-    file: 'hakka-noodles-indo-chinese-clayoven',
-    width: 1600, height: 1200, tone: 'charcoal',
-    alt: 'Stir-fried Hakka noodles with cabbage and vegetables',
-    shot: 'Hakka noodles lifted with chopsticks/fork, motion feel, steam.',
+    file: 'hakka-noodles-clayoven-murfreesboro',
+    width: 1600, height: 1073, tone: 'charcoal',
+    alt: 'Hakka noodles at Clayoven',
+    shot: 'Real photo.',
   },
-  'garlic-naan': {
-    file: 'garlic-naan-tandoor-bread-murfreesboro',
-    width: 1600, height: 1200, tone: 'saffron',
-    alt: 'A stack of charred, blistered naan bread',
-    shot: 'Garlic naan in a basket or being pulled from the tandoor wall.',
+  naan: {
+    file: 'plain-naan-clayoven-murfreesboro',
+    width: 1600, height: 1067, tone: 'saffron',
+    alt: 'Fresh tandoor naan in a basket at Clayoven',
+    shot: 'Real photo.',
   },
-  'gulab-jamun': {
-    file: 'gulab-jamun-indian-dessert-murfreesboro',
-    width: 1600, height: 1200, tone: 'clay',
-    alt: 'Gulab jamun dumplings frying golden in a kadai',
-    shot: 'Gulab jamun in a small bowl with syrup, shallow depth of field.',
-  },
+  // ── Still free Unsplash STOCK photos (see docs/STOCK-PHOTOS.md) — no matching real photo yet ──
   buffet: {
     file: 'indian-lunch-buffet-murfreesboro-clayoven',
     width: 1600, height: 1000, tone: 'saffron',

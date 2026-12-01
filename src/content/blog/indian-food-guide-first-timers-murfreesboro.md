@@ -5,7 +5,7 @@ description: "New to Indian food? What to order, how spicy it is, naan vs roti, 
 answer: "If it’s your first time eating Indian food in Murfreesboro, start mild: butter chicken or chicken tikka masala with rice and garlic naan, a few samosas to share, and a mango lassi. At Clayoven – Cuisine of India on Memorial Blvd, most curries are $14–$17 and the lunch combo is $11.99."
 datePublished: 2026-12-01
 dateModified: 2026-12-01
-image: "butter-chicken"
+image: "chicken-tikka-masala"
 related:
   - { href: "/vegetarian-indian-food-murfreesboro/", title: "Vegetarian guide", text: "Meat-free Indian favorites." }
   - { href: "/blog/hyderabadi-vs-vijayawada-biryani/", title: "Biryani styles explained", text: "Hyderabadi vs Vijayawada." }

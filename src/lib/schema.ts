@@ -1,5 +1,6 @@
 import { site, SITE_URL, sameAsLinks, ALL_DAYS } from '@/data/site';
 import { orderUrl } from '@/lib/order';
+import type { MenuSection } from '@/data/menu';
 
 /** JSON-LD builders. Everything is generated from src/data/site.ts. */
 
@@ -77,7 +78,7 @@ export function restaurant() {
     openingHoursSpecification: hours,
     servesCuisine: site.cuisines,
     priceRange: site.priceRange,
-    hasMenu: site.ordering.url,
+    hasMenu: abs('/menu/'),
     areaServed,
     parentOrganization: { '@id': ORG_ID },
     potentialAction: {
@@ -187,4 +188,33 @@ export function webPage(p: { title: string; description: string; path: string })
 
 export function graph(...nodes: object[]) {
   return { '@context': 'https://schema.org', '@graph': nodes };
+}
+
+/** Menu → MenuSection → MenuItem, linked to the Restaurant (used on /menu/) */
+export function menuSchema(sections: MenuSection[], photoUrl: Record<string, string> = {}) {
+  return {
+    '@type': 'Menu',
+    '@id': `${SITE_URL}/menu/#menu`,
+    name: `${site.name} menu`,
+    url: abs('/menu/'),
+    inLanguage: 'en-US',
+    mainEntityOfPage: abs('/menu/'),
+    provider: { '@id': RESTAURANT_ID },
+    hasMenuSection: sections.map((s) => ({
+      '@type': 'MenuSection',
+      name: s.title,
+      ...(s.intro ? { description: s.intro } : {}),
+      hasMenuItem: s.items.map((i) => {
+        const diet = i.diet ?? s.diet;
+        return {
+          '@type': 'MenuItem',
+          name: i.name,
+          ...(i.desc ? { description: i.desc } : {}),
+          ...(i.photo && photoUrl[i.photo] ? { image: abs(photoUrl[i.photo]) } : {}),
+          ...(diet === 'veg' ? { suitableForDiet: 'https://schema.org/VegetarianDiet' } : {}),
+          offers: { '@type': 'Offer', price: i.price.replace('+', ''), priceCurrency: 'USD' },
+        };
+      }),
+    })),
+  };
 }

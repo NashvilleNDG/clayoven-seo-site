@@ -1,16 +1,16 @@
 ---
 import Photo from './Photo.astro';
 import { spiceLabel, type Dish } from '@/data/dishes';
-import type { ImageKey } from '@/data/images';
 interface Props { dish: Dish; headingLevel?: 'h3' | 'h4'; showPhoto?: boolean; variant?: 'card' | 'feature' }
 const { dish, headingLevel = 'h3', showPhoto = true, variant = 'card' } = Astro.props;
 const H = headingLevel;
-const img = dish.image as ImageKey | undefined;
+const img = dish.image ? `${dish.image}-clayoven-murfreesboro` : undefined;
+const alt = `${dish.name.replace(/\s*\(.*\)/, '')} at Clayoven`;
 const chili = (n: number) => '🌶'.repeat(n);
 ---
 {variant === 'feature' && img ? (
   <article class="group relative isolate flex h-full min-h-[26rem] overflow-hidden rounded-[2rem] bg-charcoal text-cream shadow-[0_30px_60px_-30px_rgba(28,25,23,.7)]">
-    <div class="zoom-img absolute inset-0 -z-10"><Photo name={img} aspect="auto" class="h-full w-full" position="50% 85%" sizes="(min-width: 1024px) 60vw, 100vw" /></div>
+    <div class="zoom-img absolute inset-0 -z-10"><Photo file={img} alt={alt} aspect="auto" class="h-full w-full" position="50% 50%" sizes="(min-width: 1024px) 60vw, 100vw" /></div>
     <div class="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent" aria-hidden="true"></div>
     <div class="mt-auto w-full p-7 sm:p-9">
       <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em]">
@@ -37,7 +37,7 @@ const chili = (n: number) => '🌶'.repeat(n);
     )}
     {showPhoto && img && (
       <div class="relative overflow-hidden">
-        <div class="zoom-img"><Photo name={img} aspect="4/3" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" /></div>
+        <div class="zoom-img"><Photo file={img} alt={alt} aspect="4/3" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" /></div>
         {dish.price && <span class="absolute right-4 top-4 rounded-full bg-cream/95 px-3.5 py-1.5 text-sm font-bold text-charcoal shadow">{dish.price}</span>}
         <span class:list={['absolute left-4 top-4 flex h-7 w-7 items-center justify-center rounded-md border-2 bg-cream/95', dish.veg ? 'border-cardamom' : 'border-clay']} title={dish.veg ? 'Vegetarian' : 'Non-vegetarian'}>
           <span class:list={['h-3 w-3 rounded-full', dish.veg ? 'bg-cardamom' : 'bg-clay']}></span>

@@ -14,5 +14,3 @@ export function orderUrl(placement: string, campaign = 'order_now'): string {
   return u.toString();
 }
 
-/** Same destination, tagged as a menu view rather than an order CTA */
-export const menuUrl = (placement: string) => orderUrl(placement, 'view_menu');
