@@ -1,0 +1,14 @@
+{
+  "name": "Clayoven – Cuisine of India",
+  "short_name": "Clayoven",
+  "description": "Indian restaurant, bar & catering on Memorial Blvd, Murfreesboro, TN.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FBF6EE",
+  "theme_color": "#1C1917",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
