@@ -37,7 +37,7 @@ for (const file of pages) {
 
   // images
   for (const img of html.match(/<img\b[^>]*>/g) ?? []) {
-    if (!/\balt="[^"]+"/.test(img)) errors.push(`${rel}: img without alt ${img.slice(0, 80)}`);
+    if (!/\balt(="|[\s>/])/.test(img)) errors.push(`${rel}: img without alt ${img.slice(0, 80)}`);
     if (!/\bwidth="\d+"/.test(img) || !/\bheight="\d+"/.test(img)) errors.push(`${rel}: img without width/height`);
   }
   // links

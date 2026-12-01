@@ -9,6 +9,8 @@ interface Props {
   crumbs: Crumb[];
   eyebrow?: string;
   title: string;
+  /** Optional word(s) at the end of the title to set in italic accent */
+  accent?: string;
   /** 40–60 word answer block — the snippet AI engines and Google quote */
   answer: string;
   placement: string;
@@ -16,24 +18,37 @@ interface Props {
   secondary?: { label: string; href: string };
 }
 const { crumbs, eyebrow, title, answer, placement, image, secondary } = Astro.props;
+// Auto-accent: italicise the location phrase so every H1 gets the editorial treatment
+const m = Astro.props.accent ? null : title.match(/^(.*?)(\s(?:in|near|for)\s.+|\sNear\s.+)$/);
+const main = Astro.props.accent ? title.replace(Astro.props.accent, '').trim() : m ? m[1] : title;
+const acc = Astro.props.accent ?? (m ? m[2].trim() : '');
 ---
-<section class="on-dark relative overflow-hidden bg-charcoal text-cream">
-  <div class="grain pointer-events-none absolute inset-0" aria-hidden="true"></div>
-  <div class="container-x relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-12 lg:py-20">
+<section class="on-dark noise relative isolate overflow-hidden bg-charcoal text-cream">
+  <div class="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_80%_20%,rgba(181,83,47,.45),transparent_55%),radial-gradient(ellipse_at_10%_90%,rgba(227,163,59,.18),transparent_50%)]" aria-hidden="true"></div>
+  <div class="jaali absolute inset-0 -z-10 opacity-60" aria-hidden="true"></div>
+  <div class="absolute -right-40 -top-40 -z-10 h-[36rem] w-[36rem] rounded-full bg-clay/40 blur-3xl ember" aria-hidden="true"></div>
+  <div class="container-x relative grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-12 lg:py-24">
     <div class="lg:col-span-7">
       <Breadcrumbs crumbs={crumbs} />
-      {eyebrow && <p class="eyebrow mt-6">{eyebrow}</p>}
-      <h1 class:list={['text-4xl text-cream sm:text-5xl lg:text-6xl', eyebrow ? '' : 'mt-6']}>{title}</h1>
-      <p class="answer-block mt-6 max-w-2xl text-lg leading-relaxed text-cream/90 sm:text-xl" data-answer>{answer}</p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <OrderButton placement={placement} />
-        {secondary && <a href={secondary.href} class="btn btn-ghost text-cream">{secondary.label}</a>}
+      {eyebrow && <p class="eyebrow mt-8">{eyebrow}</p>}
+      <h1 class:list={['text-[2.6rem] leading-[1.04] text-cream sm:text-6xl lg:text-[4.4rem]', eyebrow ? '' : 'mt-8']}>
+        {main}{acc && <> <span class="accent">{acc}</span></>}
+      </h1>
+      <p class="mt-7 max-w-2xl border-l-2 border-saffron/70 pl-5 text-lg leading-relaxed text-cream/90 sm:text-xl" data-answer>{answer}</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <OrderButton placement={placement} class="text-lg" />
+        {secondary && <a href={secondary.href} class="btn btn-ghost text-lg text-cream">{secondary.label}</a>}
       </div>
     </div>
     {image && (
-      <div class="lg:col-span-5">
-        <div class="overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-white/10">
-          <Photo name={image} priority sizes="(min-width: 1024px) 40vw, 100vw" aspect="4/3" />
+      <div class="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+        <div class="arch absolute -inset-3 border border-saffron/50" aria-hidden="true"></div>
+        <div class="arch relative overflow-hidden shadow-[0_40px_80px_-30px_rgba(0,0,0,.8)]">
+          <Photo name={image} priority sizes="(min-width: 1024px) 40vw, 90vw" aspect="4/5" />
+        </div>
+        <div class="glass absolute -bottom-5 -left-3 rounded-2xl px-5 py-3 text-sm text-cream shadow-xl sm:-left-8">
+          <span class="block text-xs font-semibold uppercase tracking-[0.16em] text-saffron">Open daily</span>
+          Lunch &amp; dinner · Memorial Blvd
         </div>
       </div>
     )}

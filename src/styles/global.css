@@ -89,6 +89,28 @@
   .lift { @apply transition-transform duration-300 ease-out-soft; }
   .lift:hover { transform: translateY(-4px); }
 
+  /* Italic saffron accent inside headings */
+  .accent { font-style: italic; font-weight: 400; color: var(--color-clay); }
+  .on-dark .accent { color: var(--color-saffron); }
+
+  .arch { border-radius: 999px 999px 1.75rem 1.75rem; }
+  .noise::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .jaali {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23E3A33B' stroke-opacity='.16' stroke-width='1'%3E%3Cpath d='M28 4c6 8 6 16 0 24-6-8-6-16 0-24zM28 28c6 8 6 16 0 24-6-8-6-16 0-24zM4 28c8-6 16-6 24 0-8 6-16 6-24 0zM28 28c8-6 16-6 24 0-8 6-16 6-24 0z'/%3E%3Ccircle cx='28' cy='28' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .jaali-clay {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23B5532F' stroke-opacity='.10' stroke-width='1'%3E%3Cpath d='M28 4c6 8 6 16 0 24-6-8-6-16 0-24zM28 28c6 8 6 16 0 24-6-8-6-16 0-24zM4 28c8-6 16-6 24 0-8 6-16 6-24 0zM28 28c8-6 16-6 24 0-8 6-16 6-24 0z'/%3E%3Ccircle cx='28' cy='28' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .glass { @apply border border-white/15 bg-white/10 backdrop-blur-md; }
+  .zoom-img img, .zoom-img > div { transition: transform 1.2s var(--ease-out-soft); }
+  .group:hover .zoom-img img { transform: scale(1.07); }
+
+  .menu-row { @apply flex items-baseline gap-3; }
+  .menu-row .dots { @apply min-w-6 flex-1 translate-y-[-0.3em] border-b-2 border-dotted border-cream/25; }
+
   .grain {
     background-image:
       radial-gradient(ellipse at 15% 0%, rgba(227, 163, 59, 0.22), transparent 55%),
@@ -102,6 +124,16 @@
   }
 }
 
+/* Marquee */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 40s linear infinite; width: max-content; }
+/* Slow hero drift */
+@keyframes drift { from { transform: scale(1.04); } to { transform: scale(1.12) translateX(-1.5%); } }
+.hero-drift img { animation: drift 18s ease-out both; }
+/* Ember glow */
+@keyframes ember { 0%,100% { opacity: .55; } 50% { opacity: .9; } }
+.ember { animation: ember 6s ease-in-out infinite; }
+
 /* Scroll reveal — content is visible by default; JS adds .reveal-ready only when motion is OK */
 .reveal-ready [data-reveal] {
   opacity: 0;
@@ -109,6 +141,13 @@
   transition: opacity 0.7s var(--ease-out-soft), transform 0.7s var(--ease-out-soft);
 }
 .reveal-ready [data-reveal].is-visible { opacity: 1; transform: none; }
+.reveal-ready [data-reveal-group] > * { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease-out-soft), transform .8s var(--ease-out-soft); }
+.reveal-ready [data-reveal-group].is-visible > * { opacity: 1; transform: none; }
+.reveal-ready [data-reveal-group].is-visible > *:nth-child(2) { transition-delay: .08s; }
+.reveal-ready [data-reveal-group].is-visible > *:nth-child(3) { transition-delay: .16s; }
+.reveal-ready [data-reveal-group].is-visible > *:nth-child(4) { transition-delay: .24s; }
+.reveal-ready [data-reveal-group].is-visible > *:nth-child(5) { transition-delay: .32s; }
+.reveal-ready [data-reveal-group].is-visible > *:nth-child(n+6) { transition-delay: .4s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -118,4 +157,5 @@
     scroll-behavior: auto !important;
   }
   .lift:hover, .btn:hover { transform: none; }
+  .marquee-track, .hero-drift img, .ember { animation: none !important; }
 }

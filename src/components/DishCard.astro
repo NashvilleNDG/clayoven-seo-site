@@ -1,29 +1,61 @@
 ---
 import Photo from './Photo.astro';
 import { spiceLabel, type Dish } from '@/data/dishes';
-interface Props { dish: Dish; headingLevel?: 'h3' | 'h4'; showPhoto?: boolean }
-const { dish, headingLevel = 'h3', showPhoto = true } = Astro.props;
+import type { ImageKey } from '@/data/images';
+interface Props { dish: Dish; headingLevel?: 'h3' | 'h4'; showPhoto?: boolean; variant?: 'card' | 'feature' }
+const { dish, headingLevel = 'h3', showPhoto = true, variant = 'card' } = Astro.props;
 const H = headingLevel;
+const img = dish.image as ImageKey | undefined;
+const chili = (n: number) => '🌶'.repeat(n);
 ---
-<article class="card lift flex h-full flex-col overflow-hidden" data-reveal>
-  {showPhoto && dish.image && (
-    <div class="overflow-hidden"><Photo name={dish.image as any} aspect="4/3" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" /></div>
-  )}
-  <div class="flex flex-1 flex-col p-6">
-    <div class="flex items-start justify-between gap-3">
-      <H class="text-xl sm:text-2xl">{dish.name}</H>
-      {dish.price && <span class="shrink-0 pt-1 font-semibold text-clay-700">{dish.price}</span>}
+{variant === 'feature' && img ? (
+  <article class="group relative isolate flex h-full min-h-[26rem] overflow-hidden rounded-[2rem] bg-charcoal text-cream shadow-[0_30px_60px_-30px_rgba(28,25,23,.7)]">
+    <div class="zoom-img absolute inset-0 -z-10"><Photo name={img} aspect="auto" class="h-full w-full" position="50% 85%" sizes="(min-width: 1024px) 60vw, 100vw" /></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent" aria-hidden="true"></div>
+    <div class="mt-auto w-full p-7 sm:p-9">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em]">
+        <span class="rounded-full bg-saffron px-3 py-1 text-charcoal">Signature</span>
+        {dish.region && <span class="text-cream/80">{dish.region}</span>}
+      </div>
+      <H class="mt-4 text-3xl text-cream sm:text-4xl">{dish.name}</H>
+      <p class="mt-3 max-w-xl text-cream/85">{dish.description}</p>
+      <p class="mt-5 flex items-center gap-4 text-sm font-semibold">
+        {dish.price && <span class="rounded-full bg-cream px-4 py-1.5 text-base text-charcoal">{dish.price}</span>}
+        <span>{dish.veg ? 'Vegetarian' : 'Non-veg'} · {spiceLabel[dish.spice]}</span>
+      </p>
     </div>
-    {dish.region && <p class="mt-1 text-sm font-medium text-ink-muted">{dish.region}</p>}
-    <p class="mt-3 flex-1 text-[0.98rem] leading-relaxed text-ink-muted">{dish.description}</p>
-    <ul class="mt-4 flex flex-wrap gap-2 text-xs font-semibold" aria-label="Dish details">
-      <li class:list={['rounded-full px-3 py-1', dish.veg ? 'bg-cardamom/15 text-cardamom' : 'bg-clay-100 text-clay-700']}>
-        {dish.veg ? 'Vegetarian' : 'Non-veg'}
-      </li>
-      {dish.veganFriendly && <li class="rounded-full bg-cardamom/15 px-3 py-1 text-cardamom">Vegan-friendly*</li>}
-      <li class="rounded-full bg-saffron/25 px-3 py-1 text-charcoal">
-        <span aria-hidden="true">{'●'.repeat(dish.spice) + '○'.repeat(3 - dish.spice)} </span>{spiceLabel[dish.spice]}
-      </li>
-    </ul>
-  </div>
-</article>
+  </article>
+) : (
+  <article class="card group flex h-full flex-col overflow-hidden ring-1 ring-charcoal/5 transition-shadow duration-500 hover:shadow-[0_30px_60px_-28px_rgba(181,83,47,.55)]">
+    {showPhoto && !img && (
+      <div class="on-dark noise relative flex aspect-[4/3] flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-charcoal via-charcoal-700 to-clay-700 text-center">
+        <div class="jaali absolute inset-0" aria-hidden="true"></div>
+        <span class="relative font-display text-sm uppercase tracking-[0.3em] text-saffron/80">{dish.category}</span>
+        <span class="relative mt-2 px-6 font-display text-3xl italic text-cream">{dish.name.replace(/\s*\(.*\)/, '')}</span>
+        {dish.price && <span class="absolute right-4 top-4 rounded-full bg-cream/95 px-3.5 py-1.5 text-sm font-bold text-charcoal shadow">{dish.price}</span>}
+      </div>
+    )}
+    {showPhoto && img && (
+      <div class="relative overflow-hidden">
+        <div class="zoom-img"><Photo name={img} aspect="4/3" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" /></div>
+        {dish.price && <span class="absolute right-4 top-4 rounded-full bg-cream/95 px-3.5 py-1.5 text-sm font-bold text-charcoal shadow">{dish.price}</span>}
+        <span class:list={['absolute left-4 top-4 flex h-7 w-7 items-center justify-center rounded-md border-2 bg-cream/95', dish.veg ? 'border-cardamom' : 'border-clay']} title={dish.veg ? 'Vegetarian' : 'Non-vegetarian'}>
+          <span class:list={['h-3 w-3 rounded-full', dish.veg ? 'bg-cardamom' : 'bg-clay']}></span>
+        </span>
+      </div>
+    )}
+    <div class="flex flex-1 flex-col p-6">
+      <div class="flex items-start justify-between gap-3">
+        <H class="text-xl sm:text-2xl">{dish.name}</H>
+        {!showPhoto && dish.price && <span class="shrink-0 pt-1 font-semibold text-clay-700">{dish.price}</span>}
+      </div>
+      {dish.region && <p class="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-clay-700">{dish.region}</p>}
+      <p class="mt-3 flex-1 text-[0.98rem] leading-relaxed text-ink-muted">{dish.description}</p>
+      <ul class="mt-5 flex flex-wrap gap-2 text-xs font-semibold" aria-label="Dish details">
+        <li class:list={['rounded-full px-3 py-1', dish.veg ? 'bg-cardamom/15 text-cardamom' : 'bg-clay-100 text-clay-700']}>{dish.veg ? 'Vegetarian' : 'Non-veg'}</li>
+        {dish.veganFriendly && <li class="rounded-full bg-cardamom/15 px-3 py-1 text-cardamom">Vegan-friendly*</li>}
+        <li class="rounded-full bg-saffron/25 px-3 py-1 text-charcoal">{dish.spice > 0 && <span aria-hidden="true">{chili(dish.spice)} </span>}{spiceLabel[dish.spice]}</li>
+      </ul>
+    </div>
+  </article>
+)}

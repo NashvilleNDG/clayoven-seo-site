@@ -11,8 +11,11 @@ interface Props {
   /** CSS aspect-ratio for the frame, e.g. "4/3" */
   aspect?: string;
   alt?: string;
+  /** CSS object-position, e.g. "70% 50%" */
+  position?: string;
+  quality?: number;
 }
-const { name, class: cls = '', sizes = '(min-width: 1024px) 33vw, 100vw', priority = false, aspect = '4/3' } = Astro.props;
+const { name, class: cls = '', sizes = '(min-width: 1024px) 33vw, 100vw', priority = false, aspect = '4/3', position = '50% 50%', quality = 68 } = Astro.props;
 const meta = images[name];
 const alt = Astro.props.alt ?? meta.alt;
 
@@ -34,13 +37,14 @@ const tone = tones[meta.tone ?? 'clay'];
     src={src}
     alt={alt}
     formats={['avif', 'webp']}
+    quality={quality}
     widths={widths.length ? widths : [src.width]}
     sizes={sizes}
     loading={priority ? 'eager' : 'lazy'}
     decoding={priority ? 'sync' : 'async'}
     fetchpriority={priority ? 'high' : 'auto'}
     class:list={['h-full w-full object-cover', cls]}
-    style={`aspect-ratio:${aspect}`}
+    style={`aspect-ratio:${aspect};object-position:${position}`}
   />
 ) : (
   <div

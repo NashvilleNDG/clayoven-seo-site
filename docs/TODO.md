@@ -51,4 +51,4 @@ Every open item is listed here. Fill these in `src/data/site.ts` unless another 
 
 | # | Item |
 |---|---|
-| 26 | 21 photo slots; see [IMAGE-SHOT-LIST.md](IMAGE-SHOT-LIST.md) |
+| 26 | 20 slots currently use **free Unsplash stock photos** ([STOCK-PHOTOS.md](STOCK-PHOTOS.md)). Replace them with real Clayoven photos and update the alt text. The storefront slot is empty. Shot list: [IMAGE-SHOT-LIST.md](IMAGE-SHOT-LIST.md) |

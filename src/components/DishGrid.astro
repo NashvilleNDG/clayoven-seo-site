@@ -4,12 +4,12 @@ import type { Dish } from '@/data/dishes';
 interface Props { dishes: Dish[]; showPhoto?: boolean; note?: boolean }
 const { dishes, showPhoto = true, note = false } = Astro.props;
 ---
-<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
   {dishes.map((d) => <DishCard dish={d} showPhoto={showPhoto} />)}
 </div>
 {note && (
   <p class="mt-6 text-sm text-ink-muted">
-    Prices as listed on our online menu; heat levels are typical for each style.
+    Prices as listed on our online menu; heat levels are typical for each style. Photos are illustrative.
     {dishes.some((d) => d.veganFriendly) && ' *Vegan-friendly dishes are traditionally made without dairy or egg — please confirm vegan preparation when you order.'}
   </p>
 )}

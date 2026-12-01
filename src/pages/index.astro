@@ -2,38 +2,51 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Photo from '@/components/Photo.astro';
 import OrderButton from '@/components/OrderButton.astro';
-import DishGrid from '@/components/DishGrid.astro';
+import DishCard from '@/components/DishCard.astro';
 import Divider from '@/components/Divider.astro';
 import QuickFacts from '@/components/QuickFacts.astro';
 import MapFacade from '@/components/MapFacade.astro';
 import FaqList from '@/components/FaqList.astro';
-import CtaBand from '@/components/CtaBand.astro';
 import ReviewsCta from '@/components/ReviewsCta.astro';
 import { site, fullAddress, directionsUrl } from '@/data/site';
 import { pick } from '@/data/dishes';
 import { menuUrl } from '@/lib/order';
 import { restaurant, faqPage, type Faq } from '@/lib/schema';
+import { getImage } from 'astro:assets';
+import heroSrc from '@/assets/images/tandoor-flame-clayoven-indian-restaurant-murfreesboro.jpg';
+
+// Preload the exact AVIF srcset the hero <picture> uses so the LCP image starts downloading immediately
+const heroAvif = await getImage({ src: heroSrc, format: 'avif', quality: 55, widths: [480, 800, 1200, 1600, 2400].filter((w) => w <= heroSrc.width) });
+const heroSrcset = heroAvif.srcSet.attribute;
 
 const title = 'Indian Restaurant in Murfreesboro, TN | Clayoven';
 const description =
   'Clayoven – Cuisine of India on Memorial Blvd: tandoori, Hyderabadi & Vijayawada biryani, Indo-Chinese and vegetarian. Order online or book catering.';
 
-const signature = pick(
-  'hyderabadi-chicken-dum-biryani', 'vijayawada-chicken-biryani', 'tandoori-chicken', 'butter-chicken',
-  'chicken-tikka-masala', 'saag-paneer', 'pani-puri', 'paneer-chilli', 'hakka-noodles',
+const [feature, ...signature] = pick(
+  'hyderabadi-chicken-dum-biryani', 'butter-chicken', 'tandoori-chicken', 'pani-puri', 'paneer-chilli',
+  'vijayawada-chicken-biryani', 'saag-paneer',
 );
 
-const why = [
-  { t: 'A real clay tandoor', d: 'Tandoori chicken, kebabs, paneer tikka and every naan come out of our clay oven — the source of that smoky char and blistered crust.', icon: 'M12 3c-4 3-6 6-6 9a6 6 0 0 0 12 0c0-3-2-6-6-9z' },
-  { t: 'North, South & Indo-Chinese', d: 'Punjabi curries, Hyderabadi and Vijayawada biryani, idli and Chettinad, plus wok-fired Hakka noodles and chilli paneer — one menu, one table.', icon: 'M4 6h16M4 12h16M4 18h10' },
-  { t: 'Serious about vegetarian', d: 'Paneer, lentils, chickpeas, okra, eggplant and more — dozens of vegetarian dishes cooked with the same care as the meat ones.', icon: 'M5 19c8 0 14-6 14-14C11 5 5 11 5 19zm0 0 7-7' },
-  { t: 'Easy to order', d: `Dine in, pick up, or get direct delivery for a ${site.ordering.deliveryFee} fee (${site.ordering.deliveryMinimum} minimum). Catering for offices, parties and celebrations.`, icon: 'M6 7h12l-1 13H7zM9 7a3 3 0 0 1 6 0' },
+const marquee = ['Hyderabadi Dum Biryani', 'Tandoori Chicken', 'Butter Chicken', 'Pani Puri', 'Chilli Paneer', 'Garlic Naan', 'Vijayawada Biryani', 'Hakka Noodles', 'Egg Ghotala', 'Gulab Jamun', 'Chicken 65', 'Saag Paneer'];
+
+const stats = [
+  { n: '10', l: 'biryanis on the menu', s: 'Hyderabadi, Vijayawada, goat, shrimp, paneer & more' },
+  { n: '$11.99', l: 'full lunch combo', s: 'Two curries, rice, appetizer, naan & dessert' },
+  { n: '7', l: 'days a week', s: 'Lunch 11–2:45 · Dinner 4:20–9:30' },
+  { n: site.ordering.deliveryFee, l: 'direct delivery', s: `${site.ordering.deliveryMinimum} minimum when you order direct` },
+];
+
+const boards = [
+  { title: 'From the tandoor', dishes: pick('tandoori-chicken', 'chicken-tikka', 'malai-chicken', 'lamb-seekh-kebab', 'paneer-tikka', 'tandoori-mix-grill', 'garlic-naan'), href: '/tandoori-murfreesboro/' },
+  { title: 'Curries & biryani', dishes: pick('butter-chicken', 'chicken-tikka-masala', 'egg-ghotala', 'goat-curry', 'dal-makhani', 'hyderabadi-chicken-dum-biryani', 'vijayawada-chicken-biryani'), href: '/biryani-murfreesboro/' },
+  { title: 'Street food & Indo-Chinese', dishes: pick('pani-puri', 'samosa-chaat', 'chicken-65', 'paneer-chilli', 'chilli-baby-corn', 'hakka-noodles', 'gulab-jamun'), href: '/indo-chinese-murfreesboro/' },
 ];
 
 const areas = [
-  { href: '/indian-restaurant-near-mtsu/', t: 'Indian restaurant near MTSU', d: 'A short drive from campus — lunch combos, biryani and late-afternoon dinner.' },
-  { href: '/indian-restaurant-smyrna-tn/', t: 'Indian restaurant near Smyrna', d: 'A quick trip down I-24 for tandoori, biryani and catering.' },
-  { href: '/indian-restaurant-la-vergne-tn/', t: 'Indian restaurant near La Vergne', d: 'Indian food worth the drive — plus pickup and catering for groups.' },
+  { href: '/indian-restaurant-near-mtsu/', t: 'Near MTSU', d: 'About 2 miles from campus — lunch combos, biryani and pickup between classes.', img: 'thali' as const },
+  { href: '/indian-restaurant-smyrna-tn/', t: 'Near Smyrna', d: 'A quick trip down I-24 for tandoori, biryani and catering.', img: 'tandoori-chicken' as const },
+  { href: '/indian-restaurant-la-vergne-tn/', t: 'Near La Vergne', d: 'Indian food worth the drive — plus pickup and catering for groups.', img: 'vijayawada-biryani' as const },
 ];
 
 const faqs: Faq[] = [
@@ -46,98 +59,160 @@ const faqs: Faq[] = [
 ];
 ---
 <BaseLayout title={title} description={description} path="/" schema={[restaurant(), faqPage(faqs, '/')]}>
-  <!-- HERO -->
-  <section class="on-dark relative isolate overflow-hidden bg-charcoal text-cream">
-    <div class="absolute inset-0 -z-10">
-      <Photo name="hero" priority aspect="auto" sizes="100vw" class="h-full w-full" />
+  <link slot="head" rel="preload" as="image" type="image/avif" imagesrcset={heroSrcset} imagesizes="100vw" fetchpriority="high" />
+  <!-- ═══ HERO ═══ -->
+  <section class="on-dark noise relative isolate flex min-h-[calc(100svh-72px)] items-end overflow-hidden bg-charcoal text-cream lg:items-center">
+    <div class="hero-drift absolute inset-0 -z-20">
+      <Photo name="hero" priority aspect="auto" sizes="100vw" class="h-full w-full" position="70% 50%" quality={55} />
     </div>
-    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-charcoal via-charcoal/85 to-charcoal/30" aria-hidden="true"></div>
-    <div class="absolute inset-0 -z-10 grain opacity-80" aria-hidden="true"></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal via-charcoal/70 to-charcoal/20 lg:bg-gradient-to-r lg:from-charcoal lg:via-charcoal/75 lg:to-transparent" aria-hidden="true"></div>
+    <div class="absolute -left-40 bottom-0 -z-10 h-[40rem] w-[40rem] rounded-full bg-clay/30 blur-3xl ember" aria-hidden="true"></div>
 
-    <div class="container-x py-20 sm:py-28 lg:py-36">
+    <div class="container-x w-full pb-14 pt-40 sm:pb-20 lg:py-28">
       <div class="max-w-3xl">
-        <p class="eyebrow">Memorial Blvd · Murfreesboro, Tennessee</p>
-        <h1 class="text-[2.6rem] leading-[1.05] text-cream sm:text-6xl lg:text-7xl">
-          Indian Restaurant in Murfreesboro, TN — <span class="text-saffron">Clayoven</span>
+        <p class="eyebrow flex items-center gap-3"><span class="h-px w-10 bg-saffron" aria-hidden="true"></span>Memorial Blvd · Murfreesboro, Tennessee</p>
+        <h1 class="text-[2.9rem] leading-[1] text-cream sm:text-7xl lg:text-[5.6rem]">
+          Indian Restaurant in Murfreesboro, TN <span class="accent block">— Clayoven</span>
         </h1>
-        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-cream/90 sm:text-xl" data-answer>
+        <p class="mt-7 max-w-2xl text-lg leading-relaxed text-cream/90 sm:text-xl" data-answer>
           Clayoven – Cuisine of India is an Indian restaurant, bar and caterer at 710 Memorial Blvd Suite 220 in Murfreesboro, TN.
           We cook North and South Indian dishes, clay-oven tandoori, Hyderabadi and Vijayawada biryani and Indo-Chinese favorites —
           open daily for lunch and dinner, with dine-in, takeout, delivery and catering.
         </p>
-        <div class="mt-9 flex flex-wrap gap-3">
-          <OrderButton placement="hero" class="text-lg" />
-          <a href="/indian-catering-murfreesboro/" class="btn btn-ghost text-lg text-cream">View catering</a>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <OrderButton placement="hero" class="px-8 py-4 text-lg" />
+          <a href="/indian-catering-murfreesboro/" class="btn btn-ghost px-8 py-4 text-lg text-cream">View catering</a>
         </div>
       </div>
 
-      <ul class="mt-14 grid max-w-4xl gap-px overflow-hidden rounded-2xl bg-white/10 text-sm ring-1 ring-white/10 sm:grid-cols-3" aria-label="Visit information">
-        <li class="bg-charcoal/70 p-4 backdrop-blur">
-          <span class="block text-xs font-semibold uppercase tracking-widest text-saffron">Open daily</span>
-          11:00 AM–2:45 PM · 4:20–9:30 PM
+      <ul class="glass mt-14 grid max-w-4xl overflow-hidden rounded-3xl text-sm sm:grid-cols-3" aria-label="Visit information">
+        <li class="border-b border-white/10 p-5 sm:border-b-0 sm:border-r">
+          <span class="block text-xs font-semibold uppercase tracking-[0.18em] text-saffron">Open daily</span>
+          <span class="mt-1 block text-base">11 AM–2:45 PM · 4:20–9:30 PM</span>
         </li>
-        <li class="bg-charcoal/70 p-4 backdrop-blur">
-          <span class="block text-xs font-semibold uppercase tracking-widest text-saffron">Find us</span>
-          <a href={directionsUrl} rel="noopener" class="text-cream no-underline hover:underline">{site.address.streetFull}, {site.address.locality}</a>
+        <li class="border-b border-white/10 p-5 sm:border-b-0 sm:border-r">
+          <span class="block text-xs font-semibold uppercase tracking-[0.18em] text-saffron">Find us</span>
+          <a href={directionsUrl} rel="noopener" class="mt-1 block text-base text-cream no-underline hover:underline">{site.address.streetFull}</a>
         </li>
-        <li class="bg-charcoal/70 p-4 backdrop-blur">
-          <span class="block text-xs font-semibold uppercase tracking-widest text-saffron">Call</span>
-          <a href={site.phone.href} class="text-cream no-underline hover:underline">{site.phone.display}</a>
+        <li class="p-5">
+          <span class="block text-xs font-semibold uppercase tracking-[0.18em] text-saffron">Call</span>
+          <a href={site.phone.href} class="mt-1 block text-base text-cream no-underline hover:underline">{site.phone.display}</a>
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- SIGNATURE DISHES -->
-  <section class="py-20 sm:py-24" aria-labelledby="sig-title">
+  <!-- ═══ MARQUEE ═══ -->
+  <div class="overflow-hidden bg-saffron py-4 text-charcoal" aria-hidden="true">
+    <div class="marquee-track flex gap-8 font-display text-2xl italic sm:text-3xl">
+      {[...marquee, ...marquee].map((m) => <span class="flex items-center gap-8 whitespace-nowrap">{m}<span class="text-clay not-italic">✦</span></span>)}
+    </div>
+  </div>
+
+  <!-- ═══ SIGNATURE DISHES ═══ -->
+  <section class="jaali-clay relative py-20 sm:py-28" aria-labelledby="sig-title">
     <div class="container-x">
       <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-2xl">
           <p class="eyebrow">Signature dishes</p>
-          <h2 id="sig-title" class="text-4xl sm:text-5xl">What to order at Clayoven</h2>
-          <p class="mt-4 text-lg text-ink-muted">Nine great places to start — from smoky tandoor plates to two very different biryanis.</p>
+          <h2 id="sig-title" class="text-4xl sm:text-6xl">What to order <span class="accent">at Clayoven</span></h2>
+          <p class="mt-5 text-lg text-ink-muted">Great places to start — from smoky tandoor plates to two very different biryanis.</p>
         </div>
         <a href={menuUrl('home_signature')} rel="noopener" data-order="home_signature" class="btn btn-outline shrink-0">See the full menu</a>
       </div>
-      <div class="mt-12"><DishGrid dishes={signature} note /></div>
-    </div>
-  </section>
 
-  <Divider class="container-x" />
-
-  <!-- WHY CLAYOVEN -->
-  <section class="py-20 sm:py-24" aria-labelledby="why-title">
-    <div class="container-x">
-      <div class="max-w-2xl">
-        <p class="eyebrow">Why Clayoven</p>
-        <h2 id="why-title" class="text-4xl sm:text-5xl">Why is Clayoven a favorite for Indian food in Murfreesboro?</h2>
+      <div class="mt-14 grid gap-6 lg:grid-cols-3" data-reveal-group>
+        <div class="lg:col-span-2 lg:row-span-2"><DishCard dish={feature} variant="feature" /></div>
+        {signature.slice(0, 2).map((d) => <DishCard dish={d} />)}
       </div>
-      <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {why.map((w) => (
-          <li class="card p-7" data-reveal>
-            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-clay text-cream" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={w.icon} /></svg>
-            </span>
-            <h3 class="mt-5 text-2xl">{w.t}</h3>
-            <p class="mt-3 text-ink-muted">{w.d}</p>
-          </li>
-        ))}
-      </ul>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+        {signature.slice(2).map((d) => <DishCard dish={d} />)}
+      </div>
+      <p class="mt-6 text-sm text-ink-muted">Prices as listed on our online menu; heat levels are typical for each style. Photos are illustrative.</p>
     </div>
   </section>
 
-  <!-- LUNCH / BUFFET -->
-  <section class="bg-cream-200/60 py-20 sm:py-24" aria-labelledby="lunch-title">
-    <div class="container-x grid items-center gap-12 lg:grid-cols-2">
-      <div class="overflow-hidden rounded-[2rem]" data-reveal><Photo name="thali" aspect="16/10" sizes="(min-width: 1024px) 50vw, 100vw" /></div>
+  <!-- ═══ STATS ═══ -->
+  <section class="on-dark noise relative overflow-hidden bg-charcoal py-20 text-cream sm:py-24" aria-labelledby="why-title">
+    <div class="jaali absolute inset-0 opacity-50" aria-hidden="true"></div>
+    <div class="container-x relative">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-6">
+          <p class="eyebrow">Why Clayoven</p>
+          <h2 id="why-title" class="text-4xl text-cream sm:text-5xl">Why is Clayoven a favorite for <span class="accent">Indian food in Murfreesboro?</span></h2>
+        </div>
+        <p class="text-lg text-cream/80 lg:col-span-6">
+          A real clay tandoor, North and South Indian cooking under one roof, Indo-Chinese done the way it’s eaten in India, and dozens of vegetarian dishes cooked with the same care as everything else.
+        </p>
+      </div>
+      <dl class="mt-14 grid gap-px overflow-hidden rounded-3xl bg-white/10 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+        {stats.map((s) => (
+          <div class="flex flex-col bg-charcoal/90 p-8">
+            <dt class="order-2 mt-3 text-lg font-semibold text-cream">{s.l}<span class="mt-2 block text-sm font-normal text-cream/70">{s.s}</span></dt>
+            <dd class="order-1 font-display text-6xl text-saffron">{s.n}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- ═══ MENU BOARD ═══ -->
+  <section class="on-dark relative overflow-hidden bg-charcoal-800 py-20 text-cream sm:py-28" aria-labelledby="board-title">
+    <div class="absolute -right-32 top-20 h-[30rem] w-[30rem] rounded-full bg-saffron/10 blur-3xl" aria-hidden="true"></div>
+    <div class="container-x relative">
+      <div class="text-center">
+        <p class="eyebrow justify-center">A taste of the menu</p>
+        <h2 id="board-title" class="text-4xl text-cream sm:text-6xl">On the menu <span class="accent">at Clayoven</span></h2>
+        <Divider tone="light" class="mx-auto mt-6 max-w-sm" />
+      </div>
+      <div class="mt-14 grid gap-12 lg:grid-cols-3">
+        {boards.map((b) => (
+          <div data-reveal>
+            <h3 class="font-display text-2xl text-saffron">{b.title}</h3>
+            <ul class="mt-6 space-y-5">
+              {b.dishes.map((d) => (
+                <li>
+                  <div class="menu-row">
+                    <span class="font-semibold text-cream">{d.name}</span>
+                    <span class="dots" aria-hidden="true"></span>
+                    <span class="font-display text-lg text-saffron">{d.price?.replace('from ', '')}</span>
+                  </div>
+                  <p class="mt-1 text-sm leading-relaxed text-cream/65">{d.description.split(/[.—]/)[0]}.</p>
+                </li>
+              ))}
+            </ul>
+            <a href={b.href} class="mt-6 inline-flex font-semibold text-saffron">More {b.title.toLowerCase()} →</a>
+          </div>
+        ))}
+      </div>
+      <div class="mt-14 text-center"><OrderButton placement="home_board" variant="saffron" label="Order from the full menu" class="text-lg" /></div>
+    </div>
+  </section>
+
+  <!-- ═══ LUNCH ═══ -->
+  <section class="relative overflow-hidden py-20 sm:py-28" aria-labelledby="lunch-title">
+    <div class="container-x grid items-center gap-16 lg:grid-cols-2">
+      <div class="relative mx-auto w-full max-w-lg" data-reveal>
+        <div class="arch absolute -inset-3 border-2 border-clay/30" aria-hidden="true"></div>
+        <div class="arch overflow-hidden shadow-[0_40px_80px_-40px_rgba(28,25,23,.6)]"><Photo name="thali" aspect="4/5" sizes="(min-width: 1024px) 40vw, 90vw" /></div>
+        <div class="absolute -right-4 top-10 flex h-32 w-32 rotate-6 flex-col items-center justify-center rounded-full bg-clay text-center text-cream shadow-xl sm:-right-10 sm:h-36 sm:w-36">
+          <span class="font-display text-3xl sm:text-4xl">{site.lunchSpecial.price}</span>
+          <span class="text-xs font-semibold uppercase tracking-[0.14em]">lunch combo</span>
+        </div>
+      </div>
       <div data-reveal>
         <p class="eyebrow">Lunch in Murfreesboro</p>
-        <h2 id="lunch-title" class="text-4xl sm:text-5xl">A full Indian lunch for {site.lunchSpecial.price}</h2>
-        <p class="mt-5 text-lg text-ink-muted">
-          Our thali-style lunch combo gives you two curries, rice, an appetizer, naan and dessert on one plate — vegetarian or non-vegetarian.
+        <h2 id="lunch-title" class="text-4xl sm:text-6xl">A full Indian lunch, <span class="accent">one plate.</span></h2>
+        <p class="mt-6 text-lg text-ink-muted">
+          Our thali-style lunch combo gives you your choice of curry, a chef’s special curry, rice, an appetizer, naan and dessert — vegetarian or non-vegetarian.
           It’s served {site.lunchSpecial.days}, {site.lunchSpecial.time}.
         </p>
-        <div class="mt-8 flex flex-wrap gap-3">
+        <ul class="mt-8 grid grid-cols-2 gap-3 text-sm font-semibold sm:grid-cols-3">
+          {['Curry of your choice', 'Chef’s special curry', 'Rice', 'Appetizer', 'Naan', 'Dessert'].map((i) => (
+            <li class="flex items-center gap-2 rounded-xl bg-white px-3 py-3 shadow-sm"><span class="text-clay" aria-hidden="true">✦</span>{i}</li>
+          ))}
+        </ul>
+        <div class="mt-9 flex flex-wrap gap-3">
           <a href="/indian-buffet-murfreesboro/" class="btn btn-primary">Lunch buffet &amp; specials</a>
           <OrderButton placement="home_lunch" variant="outline" label="Order lunch" />
         </div>
@@ -145,44 +220,62 @@ const faqs: Faq[] = [
     </div>
   </section>
 
-  <CtaBand
-    title="Catering for offices, weddings & parties"
-    text="Trays of biryani, curries, tandoori and naan for groups across Murfreesboro and Rutherford County — pickup or delivery."
-    placement="home_catering_band"
-    secondary={{ label: 'Plan your catering', href: '/indian-catering-murfreesboro/' }}
-  />
+  <!-- ═══ CATERING ═══ -->
+  <section class="on-dark relative isolate overflow-hidden text-cream" aria-labelledby="cat-title">
+    <div class="absolute inset-0 -z-20"><Photo name="catering" aspect="auto" class="h-full w-full" sizes="100vw" /></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-clay-700/95 via-clay-700/85 to-clay-700/40" aria-hidden="true"></div>
+    <div class="container-x py-24 sm:py-32" data-reveal>
+      <div class="max-w-2xl">
+        <p class="eyebrow">Catering</p>
+        <h2 id="cat-title" class="text-4xl text-cream sm:text-6xl">Feeding a crowd? <span class="accent">We’ve got the biryani.</span></h2>
+        <p class="mt-6 text-lg text-cream/90">Biryani, curries, tandoori and naan for office lunches, weddings and parties across Murfreesboro and Rutherford County — pickup or delivery.</p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href="/indian-catering-murfreesboro/" class="btn btn-saffron text-lg">Plan your catering</a>
+          <a href={site.phone.href} class="btn btn-ghost text-lg text-cream">Call {site.phone.display}</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <!-- BAR -->
-  <section class="on-dark relative overflow-hidden bg-charcoal py-20 text-cream sm:py-24" aria-labelledby="bar-title">
+  <!-- ═══ BAR ═══ -->
+  <section class="on-dark noise relative overflow-hidden bg-charcoal py-20 text-cream sm:py-28" aria-labelledby="bar-title">
     <div class="smoke pointer-events-none absolute inset-0" aria-hidden="true"></div>
-    <div class="container-x relative grid items-center gap-12 lg:grid-cols-2">
-      <div data-reveal>
+    <div class="container-x relative grid items-center gap-14 lg:grid-cols-2">
+      <div class="order-2 lg:order-1" data-reveal>
         <p class="eyebrow">Bar &amp; happy hour</p>
-        <h2 id="bar-title" class="text-4xl text-cream sm:text-5xl">Drinks after work, small plates to share</h2>
-        <p class="mt-5 text-lg text-cream/85">
-          Happy hour runs {site.happyHour.time}: appetizers {site.happyHour.deals[0].price}, wine {site.happyHour.deals[1].price}, beer {site.happyHour.deals[2].price}.
-          Not drinking? Try a mango mule or rosewater lemonade with your Chicken 65.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3">
+        <h2 id="bar-title" class="text-4xl text-cream sm:text-6xl">Drinks after work, <span class="accent">small plates to share.</span></h2>
+        <ul class="mt-8 grid grid-cols-3 gap-3 text-center">
+          {site.happyHour.deals.map((d) => (
+            <li class="glass rounded-2xl p-4"><span class="block font-display text-4xl text-saffron">{d.price}</span><span class="text-sm text-cream/85">{d.item}</span></li>
+          ))}
+        </ul>
+        <p class="mt-6 text-lg text-cream/85">Happy hour runs {site.happyHour.time}. Not drinking? Try a mango mule or rosewater lemonade with your Chicken 65.</p>
+        <div class="mt-9 flex flex-wrap gap-3">
           <a href="/bar-happy-hour/" class="btn btn-saffron">Bar &amp; happy hour</a>
           <a href="/private-events/" class="btn btn-ghost text-cream">Host a private event</a>
         </div>
       </div>
-      <div class="overflow-hidden rounded-[2rem] ring-1 ring-white/10" data-reveal><Photo name="bar" aspect="16/10" sizes="(min-width: 1024px) 50vw, 100vw" /></div>
+      <div class="relative order-1 lg:order-2" data-reveal>
+        <div class="overflow-hidden rounded-[2rem] ring-1 ring-white/10"><Photo name="bar" aspect="4/3" sizes="(min-width: 1024px) 50vw, 100vw" /></div>
+        <div class="absolute -bottom-8 -left-4 hidden w-48 overflow-hidden rounded-2xl ring-4 ring-charcoal sm:block"><Photo name="chilli-paneer" aspect="1/1" sizes="200px" /></div>
+      </div>
     </div>
   </section>
 
-  <!-- AREAS -->
-  <section class="py-20 sm:py-24" aria-labelledby="areas-title">
+  <!-- ═══ AREAS ═══ -->
+  <section class="py-20 sm:py-28" aria-labelledby="areas-title">
     <div class="container-x">
       <p class="eyebrow">Areas we serve</p>
-      <h2 id="areas-title" class="max-w-3xl text-4xl sm:text-5xl">Indian food for Murfreesboro, MTSU, Smyrna and La Vergne</h2>
-      <ul class="mt-10 grid gap-5 md:grid-cols-3">
+      <h2 id="areas-title" class="max-w-3xl text-4xl sm:text-5xl">Indian food for Murfreesboro, <span class="accent">MTSU, Smyrna and La Vergne</span></h2>
+      <ul class="mt-12 grid gap-6 md:grid-cols-3" data-reveal-group>
         {areas.map((a) => (
           <li>
-            <a href={a.href} class="card lift group flex h-full flex-col p-7 no-underline" data-reveal>
-              <span class="font-display text-2xl text-charcoal group-hover:text-clay-700">{a.t}</span>
-              <span class="mt-3 text-ink-muted">{a.d}</span>
+            <a href={a.href} class="group relative isolate flex min-h-80 flex-col justify-end overflow-hidden rounded-[2rem] p-7 text-cream no-underline">
+              <div class="zoom-img absolute inset-0 -z-20"><Photo name={a.img} aspect="auto" class="h-full w-full" sizes="(min-width: 768px) 33vw, 100vw" /></div>
+              <div class="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal via-charcoal/60 to-transparent" aria-hidden="true"></div>
+              <span class="font-display text-3xl">Indian restaurant <span class="italic text-saffron">{a.t.toLowerCase().replace('mtsu', 'MTSU').replace('smyrna', 'Smyrna').replace('la vergne', 'La Vergne')}</span></span>
+              <span class="mt-2 text-cream/85">{a.d}</span>
+              <span class="mt-4 text-sm font-semibold text-saffron">Directions &amp; tips →</span>
             </a>
           </li>
         ))}
@@ -190,13 +283,13 @@ const faqs: Faq[] = [
     </div>
   </section>
 
-  <!-- LOCATION -->
-  <section class="bg-cream-200/60 py-20 sm:py-24" aria-labelledby="visit-title">
+  <!-- ═══ VISIT ═══ -->
+  <section class="jaali-clay bg-cream-200/60 py-20 sm:py-28" aria-labelledby="visit-title">
     <div class="container-x">
       <p class="eyebrow">Visit us</p>
-      <h2 id="visit-title" class="text-4xl sm:text-5xl">Where is Clayoven?</h2>
+      <h2 id="visit-title" class="text-4xl sm:text-5xl">Where is <span class="accent">Clayoven?</span></h2>
       <p class="mt-4 max-w-2xl text-lg text-ink-muted">On Memorial Blvd, just north of downtown Murfreesboro’s historic Public Square.</p>
-      <div class="mt-10 grid gap-8 lg:grid-cols-2">
+      <div class="mt-12 grid gap-8 lg:grid-cols-2">
         <MapFacade />
         <QuickFacts placement="home" />
       </div>
@@ -208,9 +301,17 @@ const faqs: Faq[] = [
   <FaqList faqs={faqs} title="Questions about Clayoven" intro="More answers on our full FAQ page." />
   <p class="container-x -mt-10 mb-16 max-w-4xl"><a href="/faq/" class="font-semibold text-clay-700">Read all frequently asked questions →</a></p>
 
-  <CtaBand
-    title="Hungry? Your table — or your order — is ready."
-    text="Order online for pickup or delivery, or come see us on Memorial Blvd."
-    placement="home_final"
-  />
+  <!-- ═══ FINAL CTA ═══ -->
+  <section class="on-dark relative isolate overflow-hidden text-cream" aria-labelledby="final-title">
+    <div class="absolute inset-0 -z-20"><Photo name="butter-chicken" aspect="auto" class="h-full w-full" sizes="100vw" /></div>
+    <div class="absolute inset-0 -z-10 bg-charcoal/80" aria-hidden="true"></div>
+    <div class="container-x py-24 text-center sm:py-32" data-reveal>
+      <h2 id="final-title" class="mx-auto max-w-3xl text-4xl text-cream sm:text-6xl">Hungry? <span class="accent">Your order is a tap away.</span></h2>
+      <p class="mx-auto mt-5 max-w-xl text-lg text-cream/85">Order online for pickup or delivery, or come see us on Memorial Blvd.</p>
+      <div class="mt-9 flex flex-wrap justify-center gap-3">
+        <OrderButton placement="home_final" variant="saffron" class="px-8 py-4 text-lg" />
+        <a href={directionsUrl} rel="noopener" class="btn btn-ghost px-8 py-4 text-lg text-cream">Get directions</a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
