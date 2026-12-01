@@ -20,7 +20,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   <div class="container-x flex h-[72px] items-center justify-between gap-4">
     <a href="/" class="no-underline" aria-label={`${site.name} — home`}><Logo /></a>
 
-    <nav aria-label="Main" class="hidden lg:block">
+    <nav aria-label="Main" class="hidden xl:block">
       <ul class="flex items-center gap-1 xl:gap-2">
         {nav.map((n) => (
           <li>
@@ -28,7 +28,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
               href={n.href}
               {...(n.external ? { rel: 'noopener', 'data-order': 'header_nav' } : {})}
               aria-current={!n.external && isActive(n.href) ? 'page' : undefined}
-              class="rounded-full px-3 py-2 text-[0.95rem] font-medium text-charcoal no-underline transition-colors hover:bg-clay-100 aria-[current=page]:text-clay-700 aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+              class="whitespace-nowrap rounded-full px-3 py-2 text-[0.95rem] font-medium text-charcoal no-underline transition-colors hover:bg-clay-100 aria-[current=page]:text-clay-700 aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
             >{n.label}</a>
           </li>
         ))}
@@ -36,11 +36,11 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     </nav>
 
     <div class="flex items-center gap-2">
-      <a href={site.phone.href} class="hidden rounded-full px-3 py-2 text-sm font-semibold text-charcoal no-underline hover:bg-clay-100 xl:inline-flex">{site.phone.display}</a>
+      <a href={site.phone.href} class="hidden whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-charcoal no-underline hover:bg-clay-100 2xl:inline-flex">{site.phone.display}</a>
       <OrderButton placement="header" class="hidden !px-5 !py-2.5 sm:inline-flex" />
       <button
         type="button"
-        class="inline-flex h-11 w-11 items-center justify-center rounded-full text-charcoal hover:bg-clay-100 lg:hidden"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-full text-charcoal hover:bg-clay-100 xl:hidden"
         aria-controls="mobile-nav"
         aria-expanded="false"
         data-menu-toggle
@@ -51,7 +51,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     </div>
   </div>
 
-  <nav id="mobile-nav" aria-label="Mobile" class="hidden border-t border-charcoal/10 bg-cream lg:hidden" data-menu>
+  <nav id="mobile-nav" aria-label="Mobile" class="hidden border-t border-charcoal/10 bg-cream xl:hidden" data-menu>
     <ul class="container-x grid gap-1 py-4">
       {nav.map((n) => (
         <li>
