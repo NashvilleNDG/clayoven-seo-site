@@ -1,0 +1,19 @@
+---
+/** Original lightweight mandala / clay-arch divider */
+interface Props { tone?: 'dark' | 'light'; class?: string }
+const { tone = 'dark', class: cls = '' } = Astro.props;
+const c = tone === 'light' ? '#E3A33B' : '#B5532F';
+---
+<div class:list={['flex items-center gap-4', cls]} aria-hidden="true">
+  <span class="h-px flex-1" style={`background:linear-gradient(90deg,transparent,${c}66)`}></span>
+  <svg width="56" height="28" viewBox="0 0 56 28" fill="none">
+    <g stroke={c} stroke-width="1.4">
+      <circle cx="28" cy="14" r="5" />
+      <circle cx="28" cy="14" r="10" stroke-dasharray="2 3" />
+      <path d="M28 1v4M28 23v4M15 14h-4M45 14h-4M19 5l3 3M37 5l-3 3M19 23l3-3M37 23l-3-3" />
+      <path d="M2 14c4-4 6-4 8 0M54 14c-4-4-6-4-8 0" />
+    </g>
+    <circle cx="28" cy="14" r="2" fill={c} />
+  </svg>
+  <span class="h-px flex-1" style={`background:linear-gradient(270deg,transparent,${c}66)`}></span>
+</div>

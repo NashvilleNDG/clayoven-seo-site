@@ -1,0 +1,53 @@
+---
+/** Shared shell for the area landing pages — every page passes its own genuinely local copy. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Section from '@/components/Section.astro';
+import QuickFacts from '@/components/QuickFacts.astro';
+import FaqList from '@/components/FaqList.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import MapFacade from '@/components/MapFacade.astro';
+import { faqPage, type Faq } from '@/lib/schema';
+import type { ImageKey } from '@/data/images';
+
+interface Props {
+  path: string; title: string; description: string; crumb: string; h1: string; eyebrow: string;
+  answer: string; slug: string; image: ImageKey; area: string;
+  distance: { from: string; miles: string; minutes: string; route: string }[];
+  faqs: Faq[];
+  related: { href: string; title: string; text: string }[];
+}
+const p = Astro.props;
+const crumbs = [{ name: p.crumb, path: p.path }];
+---
+<BaseLayout title={p.title} description={p.description} path={p.path} crumbs={crumbs} schema={[faqPage(p.faqs, p.path)]}>
+  <PageHero crumbs={crumbs} eyebrow={p.eyebrow} title={p.h1} answer={p.answer} placement={`page-${p.slug}`} image={p.image} secondary={{ label: 'Get directions', href: '#getting-here' }} />
+
+  <div class="container-x py-12"><QuickFacts placement={p.slug} extra={[{ label: `From ${p.area}`, value: `${p.distance[0].miles} · ${p.distance[0].minutes}` }]} /></div>
+
+  <Section id="getting-here" eyebrow="Getting here" title={`How far is Clayoven from ${p.area}?`}>
+    <div class="grid gap-10 lg:grid-cols-2">
+      <div>
+        <div class="prose-co overflow-x-auto">
+          <table>
+            <caption class="sr-only">Approximate drive from {p.area} to Clayoven</caption>
+            <thead><tr><th scope="col">Starting point</th><th scope="col">Distance</th><th scope="col">Drive</th><th scope="col">Typical route</th></tr></thead>
+            <tbody>
+              {p.distance.map((d) => <tr><td>{d.from}</td><td>{d.miles}</td><td>{d.minutes}</td><td>{d.route}</td></tr>)}
+            </tbody>
+          </table>
+          <p class="text-sm text-ink-muted">Distances and times are approximate and vary with traffic — use the Directions button for live navigation.</p>
+        </div>
+        <div class="prose-co mt-8"><slot name="directions" /></div>
+      </div>
+      <MapFacade />
+    </div>
+  </Section>
+
+  <slot />
+
+  <FaqList faqs={p.faqs} title={`Questions from ${p.area} diners`} />
+  <RelatedLinks links={p.related} />
+  <CtaBand title={`Order from ${p.area}`} text="Order ahead for pickup, or check delivery for your address at checkout." placement={`page-${p.slug}-cta`} />
+</BaseLayout>

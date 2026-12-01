@@ -1,0 +1,141 @@
+---
+import '@/styles/global.css';
+import frauncesUrl from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
+import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import MobileBar from '@/components/MobileBar.astro';
+import { site, SITE_URL } from '@/data/site';
+import { graph, organization, website, webPage, breadcrumbs as crumbSchema } from '@/lib/schema';
+
+export interface Crumb { name: string; path: string }
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path with leading + trailing slash, e.g. "/biryani-murfreesboro/" */
+  path: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  /** Inner pages pass breadcrumbs (Home is added automatically) */
+  crumbs?: Crumb[];
+  /** Extra JSON-LD nodes for this page (Restaurant, FAQPage, Service, BlogPosting…) */
+  schema?: object[];
+  noindex?: boolean;
+  /** Override canonical (404 has none) */
+  canonical?: string | null;
+}
+
+const {
+  title, description, path, ogImage, ogType = 'website', crumbs, schema = [], noindex = false,
+} = Astro.props;
+
+const canonical = Astro.props.canonical === null ? null : Astro.props.canonical ?? new URL(path, SITE_URL).toString();
+const slug = path === '/' ? 'home' : path.replace(/^\/|\/$/g, '').replace(/\//g, '-');
+const og = new URL(ogImage ?? `/og/${slug}.png`, SITE_URL).toString();
+
+const fullCrumbs = crumbs ? [{ name: 'Home', path: '/' }, ...crumbs] : null;
+const jsonLd = graph(
+  organization(),
+  website(),
+  webPage({ title, description, path }),
+  ...(fullCrumbs ? [crumbSchema(fullCrumbs)] : []),
+  ...schema,
+);
+
+const GA4 = import.meta.env.PUBLIC_GA4_ID;
+const GSC = import.meta.env.PUBLIC_GSC_VERIFICATION;
+
+const fontFaces = `
+@font-face{font-family:'Fraunces Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${frauncesUrl}) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Inter Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${interUrl}) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+`;
+---
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+
+    <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
+    <style set:html={fontFaces}></style>
+
+    <meta name="theme-color" content={site.themeColor} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name} — Indian restaurant in Murfreesboro, TN`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary" />
+    {GSC && <meta name="google-site-verification" content={GSC} />}
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <script is:inline>
+      // Scroll-reveal only when motion is welcome; content stays visible without JS.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('reveal-ready');
+        addEventListener('DOMContentLoaded', () => {
+          const io = new IntersectionObserver((es) => es.forEach((e) => {
+            if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+          }), { rootMargin: '0px 0px -8% 0px' });
+          document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+        });
+      }
+    </script>
+
+    {GA4 && (
+      <script is:inline define:vars={{ GA4 }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){ dataLayer.push(arguments); }
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', GA4);
+        // Load gtag.js after first interaction or 3.5s after load — keeps it off the critical path.
+        let loaded = false;
+        const load = () => {
+          if (loaded) return; loaded = true;
+          const s = document.createElement('script');
+          s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4;
+          document.head.appendChild(s);
+        };
+        ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((ev) => addEventListener(ev, load, { once: true, passive: true }));
+        addEventListener('load', () => setTimeout(load, 3500));
+        // order_click event on every Order Now / Menu button (placement comes from data-order)
+        document.addEventListener('click', (e) => {
+          const a = e.target.closest && e.target.closest('[data-order]');
+          if (a) gtag('event', 'order_click', { placement: a.dataset.order, link_url: a.href, transport_type: 'beacon' });
+        });
+      </script>
+    )}
+  </head>
+  <body class="pb-[76px] lg:pb-0">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-charcoal focus:px-5 focus:py-3 focus:text-cream">Skip to main content</a>
+    <Header path={path} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <MobileBar />
+  </body>
+</html>

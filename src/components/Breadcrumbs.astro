@@ -1,0 +1,19 @@
+---
+import type { Crumb } from '@/layouts/BaseLayout.astro';
+interface Props { crumbs: Crumb[]; tone?: 'dark' | 'light' }
+const { crumbs, tone = 'light' } = Astro.props;
+const all = [{ name: 'Home', path: '/' }, ...crumbs];
+const base = tone === 'light' ? 'text-cream/80' : 'text-ink-muted';
+---
+<nav aria-label="Breadcrumb" class:list={['text-sm', base]}>
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+    {all.map((c, i) => (
+      <li class="flex items-center gap-2">
+        {i > 0 && <span aria-hidden="true">/</span>}
+        {i === all.length - 1
+          ? <span aria-current="page" class={tone === 'light' ? 'text-saffron' : 'text-clay-700'}>{c.name}</span>
+          : <a href={c.path} class="no-underline hover:underline">{c.name}</a>}
+      </li>
+    ))}
+  </ol>
+</nav>

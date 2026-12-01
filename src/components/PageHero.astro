@@ -1,0 +1,41 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import OrderButton from './OrderButton.astro';
+import Photo from './Photo.astro';
+import type { Crumb } from '@/layouts/BaseLayout.astro';
+import type { ImageKey } from '@/data/images';
+
+interface Props {
+  crumbs: Crumb[];
+  eyebrow?: string;
+  title: string;
+  /** 40–60 word answer block — the snippet AI engines and Google quote */
+  answer: string;
+  placement: string;
+  image?: ImageKey;
+  secondary?: { label: string; href: string };
+}
+const { crumbs, eyebrow, title, answer, placement, image, secondary } = Astro.props;
+---
+<section class="on-dark relative overflow-hidden bg-charcoal text-cream">
+  <div class="grain pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="container-x relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-12 lg:py-20">
+    <div class="lg:col-span-7">
+      <Breadcrumbs crumbs={crumbs} />
+      {eyebrow && <p class="eyebrow mt-6">{eyebrow}</p>}
+      <h1 class:list={['text-4xl text-cream sm:text-5xl lg:text-6xl', eyebrow ? '' : 'mt-6']}>{title}</h1>
+      <p class="answer-block mt-6 max-w-2xl text-lg leading-relaxed text-cream/90 sm:text-xl" data-answer>{answer}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <OrderButton placement={placement} />
+        {secondary && <a href={secondary.href} class="btn btn-ghost text-cream">{secondary.label}</a>}
+      </div>
+    </div>
+    {image && (
+      <div class="lg:col-span-5">
+        <div class="overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-white/10">
+          <Photo name={image} priority sizes="(min-width: 1024px) 40vw, 100vw" aspect="4/3" />
+        </div>
+      </div>
+    )}
+  </div>
+</section>

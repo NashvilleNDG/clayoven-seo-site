@@ -1,0 +1,29 @@
+---
+import Photo from './Photo.astro';
+import { spiceLabel, type Dish } from '@/data/dishes';
+interface Props { dish: Dish; headingLevel?: 'h3' | 'h4'; showPhoto?: boolean }
+const { dish, headingLevel = 'h3', showPhoto = true } = Astro.props;
+const H = headingLevel;
+---
+<article class="card lift flex h-full flex-col overflow-hidden" data-reveal>
+  {showPhoto && dish.image && (
+    <div class="overflow-hidden"><Photo name={dish.image as any} aspect="4/3" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" /></div>
+  )}
+  <div class="flex flex-1 flex-col p-6">
+    <div class="flex items-start justify-between gap-3">
+      <H class="text-xl sm:text-2xl">{dish.name}</H>
+      {dish.price && <span class="shrink-0 pt-1 font-semibold text-clay-700">{dish.price}</span>}
+    </div>
+    {dish.region && <p class="mt-1 text-sm font-medium text-ink-muted">{dish.region}</p>}
+    <p class="mt-3 flex-1 text-[0.98rem] leading-relaxed text-ink-muted">{dish.description}</p>
+    <ul class="mt-4 flex flex-wrap gap-2 text-xs font-semibold" aria-label="Dish details">
+      <li class:list={['rounded-full px-3 py-1', dish.veg ? 'bg-cardamom/15 text-cardamom' : 'bg-clay-100 text-clay-700']}>
+        {dish.veg ? 'Vegetarian' : 'Non-veg'}
+      </li>
+      {dish.veganFriendly && <li class="rounded-full bg-cardamom/15 px-3 py-1 text-cardamom">Vegan-friendly*</li>}
+      <li class="rounded-full bg-saffron/25 px-3 py-1 text-charcoal">
+        <span aria-hidden="true">{'●'.repeat(dish.spice) + '○'.repeat(3 - dish.spice)} </span>{spiceLabel[dish.spice]}
+      </li>
+    </ul>
+  </div>
+</article>

@@ -1,0 +1,17 @@
+---
+interface Props { tone?: 'dark' | 'light'; class?: string }
+const { tone = 'dark', class: cls = '' } = Astro.props;
+const text = tone === 'light' ? 'text-cream' : 'text-charcoal';
+---
+<span class:list={['inline-flex items-center gap-2.5', cls]}>
+  <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true" class="shrink-0">
+    <path d="M8 58V34C8 19.6 18.7 8 32 8s24 11.6 24 26v24z" fill="#B5532F" />
+    <path d="M20 58V40c0-7.2 5.4-13 12-13s12 5.8 12 13v18z" fill="#1C1917" />
+    <path d="M32 50c-4.6 0-7-3.2-7-6.6 0-4.4 4.2-6.4 4.2-10.4 2.8 1.8 3 4.4 2.6 6.4 1.2-.6 2.2-2 2.4-3.6 2.4 2 3.8 4.6 3.8 7.6 0 3.4-2.4 6.6-6 6.6z" fill="#E3A33B" />
+    <path d="M4 58h56" stroke="#1C1917" stroke-width="4" stroke-linecap="round" />
+  </svg>
+  <span class:list={['flex flex-col leading-none', text]}>
+    <span class="font-display text-[1.6rem] font-semibold tracking-tight">Clayoven</span>
+    <span class:list={['mt-0.5 text-[0.62rem] font-semibold uppercase tracking-[0.28em]', tone === 'light' ? 'text-saffron' : 'text-clay-700']}>Cuisine of India</span>
+  </span>
+</span>

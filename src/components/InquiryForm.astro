@@ -1,0 +1,115 @@
+---
+/**
+ * Static-host-friendly inquiry form. POSTs (never GET — no PII in URLs) to PUBLIC_FORM_ENDPOINT
+ * (Web3Forms or Formspree). Honeypot fields catch bots. Success / error states are announced.
+ */
+import { site } from '@/data/site';
+interface Props { kind: 'Catering' | 'Private event'; id?: string }
+const { kind, id = 'inquiry-form' } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+const accessKey = import.meta.env.PUBLIC_FORM_ACCESS_KEY ?? '';
+const guestOptions = ['1–9', '10–19', '20–29', '30–39', '40–49', '50–99', '100+'];
+const eventTypes = kind === 'Catering'
+  ? ['Office / corporate', 'Wedding or engagement', 'Birthday or party', 'Religious or cultural celebration', 'Other']
+  : ['Birthday', 'Team dinner', 'Family celebration', 'Other'];
+const field = 'mt-2 block w-full min-h-12 rounded-xl border border-charcoal/20 bg-white px-4 py-3 text-base text-charcoal focus:border-clay focus:outline-none focus:ring-2 focus:ring-clay/30';
+const label = 'block font-semibold';
+---
+<form
+  id={id}
+  class="card grid gap-5 p-6 sm:grid-cols-2 sm:p-10"
+  method="post"
+  action={endpoint || undefined}
+  data-endpoint={endpoint}
+  novalidate
+  data-inquiry
+>
+  <input type="hidden" name="subject" value={`${kind} inquiry — clayovenmurfreesboro.com`} />
+  <input type="hidden" name="from_name" value="Clayoven website" />
+  <input type="hidden" name="inquiry_type" value={kind} />
+  {accessKey && <input type="hidden" name="access_key" value={accessKey} />}
+  <!-- Honeypots: humans never see or fill these -->
+  <div class="hidden" aria-hidden="true">
+    <label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+    <label>Do not check <input type="checkbox" name="botcheck" tabindex="-1" /></label>
+  </div>
+
+  <div><label class={label} for={`${id}-name`}>Name <span class="text-clay-700">*</span></label><input class={field} id={`${id}-name`} name="name" autocomplete="name" required /></div>
+  <div><label class={label} for={`${id}-phone`}>Phone <span class="text-clay-700">*</span></label><input class={field} id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" required /></div>
+  <div class="sm:col-span-2"><label class={label} for={`${id}-email`}>Email <span class="text-clay-700">*</span></label><input class={field} id={`${id}-email`} name="email" type="email" autocomplete="email" required /></div>
+  <div><label class={label} for={`${id}-date`}>Event date <span class="text-clay-700">*</span></label><input class={field} id={`${id}-date`} name="event_date" type="date" required /></div>
+  <div><label class={label} for={`${id}-time`}>Time needed</label><input class={field} id={`${id}-time`} name="event_time" type="time" /></div>
+  <div><label class={label} for={`${id}-guests`}>Number of guests <span class="text-clay-700">*</span></label>
+    <select class={field} id={`${id}-guests`} name="guests" required>
+      <option value="">Choose…</option>
+      {guestOptions.map((g) => <option>{g}</option>)}
+    </select>
+  </div>
+  <div><label class={label} for={`${id}-type`}>Type of event</label>
+    <select class={field} id={`${id}-type`} name="event_type">
+      <option value="">Choose…</option>
+      {eventTypes.map((g) => <option>{g}</option>)}
+    </select>
+  </div>
+  {kind === 'Catering' && (
+    <>
+      <fieldset class="sm:col-span-2">
+        <legend class={label}>Pickup or delivery? <span class="text-clay-700">*</span></legend>
+        <div class="mt-2 flex flex-wrap gap-3">
+          {['Pickup', 'Delivery'].map((o) => (
+            <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-charcoal/20 bg-white px-5 has-[:checked]:border-clay has-[:checked]:bg-clay-100">
+              <input type="radio" name="fulfilment" value={o} required class="h-5 w-5 accent-[#B5532F]" /> {o}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="sm:col-span-2"><label class={label} for={`${id}-addr`}>Delivery address (if delivery)</label><input class={field} id={`${id}-addr`} name="delivery_address" autocomplete="street-address" /></div>
+    </>
+  )}
+  <div class="sm:col-span-2"><label class={label} for={`${id}-order`}>{kind === 'Catering' ? 'What would you like to order?' : 'Tell us about your event'}</label><textarea class={field} id={`${id}-order`} name="details" rows="4"></textarea></div>
+  <div class="sm:col-span-2"><label class={label} for={`${id}-diet`}>Dietary needs or allergies</label><input class={field} id={`${id}-diet`} name="dietary" /></div>
+
+  <div class="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center">
+    <button type="submit" class="btn btn-primary text-lg">Send {kind.toLowerCase()} request</button>
+    <p class="text-sm text-ink-muted">Prefer to talk? Call <a href={site.phone.href} class="font-semibold text-clay-700">{site.phone.display}</a>.</p>
+  </div>
+  <p class="sm:col-span-2 rounded-xl px-4 py-3 text-base font-medium empty:hidden" role="status" aria-live="polite" data-status></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-inquiry]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const show = (msg: string, ok: boolean) => {
+      status.textContent = msg;
+      status.className = 'sm:col-span-2 rounded-xl px-4 py-3 text-base font-medium ' + (ok ? 'bg-cardamom/15 text-cardamom' : 'bg-clay-100 text-clay-700');
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const data = new FormData(form);
+      if (data.get('_gotcha') || data.get('botcheck')) return; // bot
+      data.delete('_gotcha'); data.delete('botcheck');
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        show('Our online form isn’t connected yet — please call us and we’ll take your request by phone.', false);
+        return;
+      }
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        show('Thank you! Your request was sent. We’ll be in touch soon.', true);
+        (window as any).gtag?.('event', 'generate_lead', { form: form.querySelector<HTMLInputElement>('[name=inquiry_type]')?.value });
+      } catch {
+        show('Sorry — something went wrong sending your request. Please try again or call us.', false);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Send request';
+      }
+    });
+  });
+</script>

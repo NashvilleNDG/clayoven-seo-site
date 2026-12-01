@@ -1,0 +1,83 @@
+---
+import Logo from './Logo.astro';
+import OrderButton from './OrderButton.astro';
+import { menuUrl } from '@/lib/order';
+import { site } from '@/data/site';
+interface Props { path: string }
+const { path } = Astro.props;
+const nav = [
+  { label: 'Home', href: '/' },
+  { label: 'Menu', href: menuUrl('header_nav'), external: true },
+  { label: 'Buffet', href: '/indian-buffet-murfreesboro/' },
+  { label: 'Catering', href: '/indian-catering-murfreesboro/' },
+  { label: 'Bar & Happy Hour', href: '/bar-happy-hour/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Contact', href: '/contact/' },
+];
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="sticky top-0 z-50 border-b border-charcoal/10 bg-cream/90 backdrop-blur-md supports-[backdrop-filter]:bg-cream/80">
+  <div class="container-x flex h-[72px] items-center justify-between gap-4">
+    <a href="/" class="no-underline" aria-label={`${site.name} — home`}><Logo /></a>
+
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-1 xl:gap-2">
+        {nav.map((n) => (
+          <li>
+            <a
+              href={n.href}
+              {...(n.external ? { rel: 'noopener', 'data-order': 'header_nav' } : {})}
+              aria-current={!n.external && isActive(n.href) ? 'page' : undefined}
+              class="rounded-full px-3 py-2 text-[0.95rem] font-medium text-charcoal no-underline transition-colors hover:bg-clay-100 aria-[current=page]:text-clay-700 aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+            >{n.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href={site.phone.href} class="hidden rounded-full px-3 py-2 text-sm font-semibold text-charcoal no-underline hover:bg-clay-100 xl:inline-flex">{site.phone.display}</a>
+      <OrderButton placement="header" class="hidden !px-5 !py-2.5 sm:inline-flex" />
+      <button
+        type="button"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-full text-charcoal hover:bg-clay-100 lg:hidden"
+        aria-controls="mobile-nav"
+        aria-expanded="false"
+        data-menu-toggle
+      >
+        <span class="sr-only">Open menu</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" aria-label="Mobile" class="hidden border-t border-charcoal/10 bg-cream lg:hidden" data-menu>
+    <ul class="container-x grid gap-1 py-4">
+      {nav.map((n) => (
+        <li>
+          <a
+            href={n.href}
+            {...(n.external ? { rel: 'noopener', 'data-order': 'mobile_nav' } : {})}
+            aria-current={!n.external && isActive(n.href) ? 'page' : undefined}
+            class="flex min-h-12 items-center rounded-xl px-4 text-lg font-medium text-charcoal no-underline hover:bg-clay-100 aria-[current=page]:bg-clay-100"
+          >{n.label}</a>
+        </li>
+      ))}
+      <li class="pt-2"><OrderButton placement="mobile_nav" class="w-full" /></li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    btn.querySelector('.sr-only')!.textContent = open ? 'Open menu' : 'Close menu';
+    menu?.classList.toggle('hidden', open);
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && btn?.getAttribute('aria-expanded') === 'true') { btn.click(); btn.focus(); }
+  });
+</script>

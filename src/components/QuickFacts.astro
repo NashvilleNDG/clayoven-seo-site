@@ -1,0 +1,20 @@
+---
+import { site, fullAddress, directionsUrl, formatTime } from '@/data/site';
+import { orderUrl } from '@/lib/order';
+interface Props { placement: string; extra?: { label: string; value: string }[]; title?: string }
+const { placement, extra = [], title = 'Quick facts' } = Astro.props;
+const hours = site.hours.map((h) => `${h.label} ${formatTime(h.opens)}–${formatTime(h.closes)}`).join(' · ');
+---
+<aside class="card border border-cream-200 p-6 sm:p-8" aria-labelledby={`qf-${placement}`}>
+  <h2 id={`qf-${placement}`} class="text-2xl">{title}</h2>
+  <dl class="mt-5 grid gap-4 text-base sm:grid-cols-2">
+    <div><dt class="font-semibold">Restaurant</dt><dd>{site.name}</dd></div>
+    <div><dt class="font-semibold">Address</dt><dd><a href={directionsUrl} rel="noopener" class="text-clay-700 underline decoration-clay/40">{fullAddress}</a></dd></div>
+    <div><dt class="font-semibold">Phone</dt><dd><a href={site.phone.href} class="text-clay-700 underline decoration-clay/40">{site.phone.display}</a></dd></div>
+    <div><dt class="font-semibold">Hours (daily)</dt><dd>{hours}</dd></div>
+    <div><dt class="font-semibold">Price range</dt><dd>{site.priceRange} · most mains $14–$17</dd></div>
+    <div><dt class="font-semibold">Services</dt><dd>{site.services.join(', ')}</dd></div>
+    {extra.map((e) => <div><dt class="font-semibold">{e.label}</dt><dd>{e.value}</dd></div>)}
+    <div><dt class="font-semibold">Order online</dt><dd><a href={orderUrl(`quickfacts-${placement}`)} rel="noopener" data-order={`quickfacts-${placement}`} class="text-clay-700 underline decoration-clay/40">clay-oven.com/menu</a></dd></div>
+  </dl>
+</aside>

@@ -1,0 +1,35 @@
+---
+/** Static facade — the Google Maps iframe only loads when the visitor asks for it. */
+import { site, fullAddress, directionsUrl, mapsEmbedUrl } from '@/data/site';
+---
+<div class="relative overflow-hidden rounded-3xl bg-charcoal" style="aspect-ratio: 4/3" data-map>
+  <svg class="absolute inset-0 h-full w-full" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="400" height="300" fill="#292524" />
+    <g stroke="#3a3431" stroke-width="10" fill="none" stroke-linecap="round">
+      <path d="M-10 210 L410 150" /><path d="M120 -10 L180 310" /><path d="M300 -10 L250 310" /><path d="M-10 60 L410 95" />
+    </g>
+    <path d="M60 330 C120 220 190 170 230 130 S330 40 420 10" stroke="#B5532F" stroke-width="14" fill="none" stroke-linecap="round" opacity=".9" />
+    <text x="300" y="58" fill="#E3A33B" font-size="12" font-family="sans-serif" transform="rotate(-28 300 58)">Memorial Blvd</text>
+    <g transform="translate(222 122)"><circle r="26" fill="#E3A33B" opacity=".25" /><path d="M0 14s-12-10-12-19a12 12 0 0 1 24 0c0 9-12 19-12 19z" fill="#E3A33B" /><circle cy="-5" r="4.5" fill="#1C1917" /></g>
+  </svg>
+  <div class="absolute inset-x-0 bottom-0 flex flex-col gap-3 bg-gradient-to-t from-charcoal via-charcoal/90 to-transparent p-5 pt-16 text-cream">
+    <p class="font-semibold">{site.name}<br /><span class="font-normal text-cream/85">{fullAddress}</span></p>
+    <div class="flex flex-wrap gap-2">
+      <button type="button" class="btn btn-saffron !py-2.5" data-map-load>Load interactive map</button>
+      <a href={directionsUrl} rel="noopener" class="btn btn-ghost !py-2.5 text-cream">Get directions</a>
+    </div>
+  </div>
+  <template data-map-tpl>
+    <iframe title={`Map showing ${site.name} at ${fullAddress}`} src={mapsEmbedUrl} class="absolute inset-0 h-full w-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </template>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-map]').forEach((wrap) => {
+    wrap.querySelector('[data-map-load]')?.addEventListener('click', () => {
+      const tpl = wrap.querySelector<HTMLTemplateElement>('[data-map-tpl]');
+      if (!tpl) return;
+      wrap.replaceChildren(tpl.content.cloneNode(true));
+      wrap.querySelector('iframe')?.focus();
+    });
+  });
+</script>

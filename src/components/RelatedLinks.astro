@@ -1,0 +1,21 @@
+---
+interface Link { href: string; title: string; text: string }
+interface Props { links: Link[]; title?: string }
+const { links, title = 'Keep exploring' } = Astro.props;
+---
+<section class="py-16" aria-labelledby="related-title">
+  <div class="container-x">
+    <h2 id="related-title" class="text-3xl">{title}</h2>
+    <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {links.map((l) => (
+        <li>
+          <a href={l.href} class="card lift group flex h-full flex-col p-6 no-underline">
+            <span class="font-display text-xl text-charcoal group-hover:text-clay-700">{l.title}</span>
+            <span class="mt-2 flex-1 text-[0.95rem] text-ink-muted">{l.text}</span>
+            <span class="mt-4 text-sm font-semibold text-clay-700" aria-hidden="true">Read more →</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

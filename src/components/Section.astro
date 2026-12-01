@@ -1,0 +1,14 @@
+---
+interface Props { id: string; eyebrow?: string; title: string; tone?: 'plain' | 'tint' | 'dark'; lead?: string; narrow?: boolean }
+const { id, eyebrow, title, tone = 'plain', lead, narrow = false } = Astro.props;
+const bg = { plain: '', tint: 'bg-cream-200/60', dark: 'on-dark bg-charcoal text-cream' }[tone];
+---
+<section id={id} class:list={['relative py-16 sm:py-20', bg]} aria-labelledby={`${id}-h`}>
+  {tone === 'dark' && <div class="smoke pointer-events-none absolute inset-0" aria-hidden="true"></div>}
+  <div class:list={['container-x relative', narrow && 'max-w-4xl']}>
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h2 id={`${id}-h`} class:list={['max-w-3xl text-3xl sm:text-4xl', tone === 'dark' && 'text-cream']}>{title}</h2>
+    {lead && <p class:list={['mt-4 max-w-3xl text-lg', tone === 'dark' ? 'text-cream/85' : 'text-ink-muted']}>{lead}</p>}
+    <div class="mt-10"><slot /></div>
+  </div>
+</section>
