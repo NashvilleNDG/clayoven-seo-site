@@ -133,7 +133,7 @@ export const site = {
     type: 'Organization' as 'Organization' | 'Person',
   },
 
-  logo: '/icons/icon-512.png',
+  logo: '/logo-clayoven.png',
   defaultOgImage: '/og/default.png',
   themeColor: '#1C1917',
 } as const;
