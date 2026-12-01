@@ -7,7 +7,7 @@ Every open item is listed here. Fill these in `src/data/site.ts` unless another 
 | # | Item | Where | Notes |
 |---|---|---|---|
 | 1 | **Phone number** | `site.phone` | The brief says (615) 962-7161, but clay-oven.com lists **(775) 305-6890**, probably an Owner.com tracking number. Use the number on the Google Business Profile. NAP must match exactly. |
-| 2 | **Hours** | `site.hours` | Pulled from clay-oven.com: daily 11:00 AM–2:45 PM and 4:20–9:30 PM. Confirm they match GBP. |
+| 2 | **Hours** | `site.hours` | Confirmed by the user 2026-12-02: daily 11:00 AM–2:30 PM and 4:30–9:30 PM (clay-oven.com showed 2:45 / 4:20). Make sure GBP matches. |
 | 3 | **Lunch-special days** | `site.lunchSpecial.days` | clay-oven.com says "Mon, Wed–Sun" (no Tuesday). Confirm. |
 | 4 | **Happy hour** | `site.happyHour` | 5–7 PM, $7 apps, $6 wine, $5 beer came from the brief and isn't on the old site. Confirm the prices, and add which days (`days`). |
 | 5 | **Mocktails** | `site.mocktails` + `/bar-happy-hour/` | Mojito, Mango Mule, Rosewater Lemonade and Shirley Temple aren't on the online menu. Confirm them and their short descriptions. |

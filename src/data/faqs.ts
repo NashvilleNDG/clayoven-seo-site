@@ -21,7 +21,7 @@ export const faqs: FaqItem[] = [
   { id: 'location', group: 'About Clayoven', q: 'Where is Clayoven located?',
     a: `${site.name} is at ${fullAddress}, on Memorial Blvd just north of downtown Murfreesboro.` },
   { id: 'hours', group: 'About Clayoven', q: 'What are Clayoven’s hours?',
-    a: 'We are open every day for lunch from 11:00 AM to 2:45 PM and for dinner from 4:20 PM to 9:30 PM.' },
+    a: 'We are open every day for lunch from 11:00 AM to 2:30 PM and for dinner from 4:30 PM to 9:30 PM.' },
   { id: 'contact', group: 'About Clayoven', q: 'How do I contact Clayoven?',
     a: `Call ${p} or email <a href="mailto:${site.email}">${site.email}</a>. You can also use our <a href="/contact/">contact page</a>.` },
   { id: 'price', group: 'About Clayoven', q: 'How much does a meal at Clayoven cost?',

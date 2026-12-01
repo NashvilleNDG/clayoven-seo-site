@@ -61,10 +61,10 @@ export const site = {
 
   // From clay-oven.com structured data (same every day). TODO-CONFIRM before launch.
   hours: [
-    { label: 'Lunch', days: ALL_DAYS, opens: '11:00', closes: '14:45' },
-    { label: 'Dinner', days: ALL_DAYS, opens: '16:20', closes: '21:30' },
+    { label: 'Lunch', days: ALL_DAYS, opens: '11:00', closes: '14:30' },
+    { label: 'Dinner', days: ALL_DAYS, opens: '16:30', closes: '21:30' },
   ] satisfies HoursBlock[],
-  hoursSummary: 'Open daily · 11:00 AM – 2:45 PM & 4:20 PM – 9:30 PM',
+  hoursSummary: 'Open daily · 11:00 AM – 2:30 PM & 4:30 PM – 9:30 PM',
 
   priceRange: '$$',
   cuisines: ['Indian', 'North Indian', 'South Indian', 'Indo-Chinese'],
@@ -85,7 +85,7 @@ export const site = {
   /** Lunch specials as listed on clay-oven.com/menu */
   lunchSpecial: {
     days: 'Monday and Wednesday–Sunday',
-    time: '11:00 AM – 2:45 PM',
+    time: '11:00 AM – 2:30 PM',
     price: '$11.99',
     description:
       'A complete thali-style plate: your choice of curry, a chef’s special curry, rice, an appetizer, naan and dessert — in vegetarian or non-vegetarian versions.',
